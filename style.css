@@ -361,3 +361,6 @@ h2{line-height:1.12 !important}
 .nB nav a[aria-expanded="true"]:not(.vg){color:#FFD400}
 .nB nav a[aria-expanded="true"]:not(.vg)::after{transform:scaleX(1)}
 .nB .hsoc:hover,.nB .hsoc a:hover{background:none !important}
+
+.sh{display:none}
+@media (max-width:760px){.lg{display:none}.sh{display:inline}.mh{display:none !important}.fx-note{display:none}.ig-text .ig-muted:not(.ig-small){display:none}.dd-txt p{display:none}}
