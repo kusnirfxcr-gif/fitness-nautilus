@@ -35,7 +35,7 @@ q('.vg-name').forEach(function(e){var a=+e.dataset.i===A;set(e,'opacity: '+(a?1:
 q('.vg-card').forEach(function(e){var i=+e.dataset.i;set(e,cardDyn(off(i)));var im=e.querySelector('.vg-img');set(im,i===A?'box-shadow: 0 0 0 2px '+VG[i][0]+', 0 30px 90px -10px '+VG[i][0]+';':'box-shadow: 0 20px 40px rgba(0,0,0,.6);');});
 q('.vg-info').forEach(function(e){var a=+e.dataset.i===A;set(e,'opacity: '+(a?1:0)+'; transform: translateY('+(a?0:24)+'px); pointer-events: '+(a?'auto':'none')+';');});
 q('.vg-tab').forEach(function(e){var a=+e.dataset.i===A;set(e,a?'background: #FFD400; color: #0A0A0A;':'background: rgba(10,10,10,0.6); color: #FFD400;');e.setAttribute('aria-pressed',a);});
-set(document.getElementById('vgTitle'),'text-shadow: 0 0 40px '+acc+', 0 0 90px '+acc+';');
+set(document.getElementById('vgTitle'),'text-shadow: 0 0 24px '+acc+'99;');
 set(document.getElementById('vgRing'),'border-color: '+acc+'; box-shadow: 0 0 40px '+acc+', inset 0 0 30px '+acc+';');}
 function start(){clearInterval(T);T=setInterval(function(){A=(A+1)%5;render();},4200);}
 function go(i){A=(i+5)%5;render();start();}
@@ -60,6 +60,7 @@ document.getElementById('formOk').textContent='Otevírá se ti e-mail s vyplněn
 var h=document.getElementById('siteHeader');
 function sc(){h&&h.classList.toggle('scrolled',window.scrollY>40);}
 window.addEventListener('scroll',sc,{passive:true});sc();
+if(window.gsap)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 var els=[];
 document.querySelectorAll('section:not(#top) > div, section:not(#top) > h2, footer > div').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='absolute'&&p!=='fixed'&&!e.classList.contains('stars'))els.push(e);});
@@ -90,7 +91,7 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);
 })();
 (function(){
-var hdr=document.getElementById('siteHeader');if(!hdr)return;
+var hdr=document.getElementById('siteHeader');if(!hdr)return;if(window.gsap)return;
 var trig=[].slice.call(hdr.querySelectorAll('[data-mega]')),cur=null,t;
 function close(){if(cur){cur.p.classList.remove('on');cur.a.setAttribute('aria-expanded','false');cur=null;}}
 function open(a){clearTimeout(t);var p=document.getElementById(a.dataset.mega);if(!p)return;if(cur&&cur.p===p)return;close();p.classList.add('on');a.setAttribute('aria-expanded','true');cur={a:a,p:p};}

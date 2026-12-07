@@ -38,8 +38,7 @@ to{transform:none}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}
 50%{box-shadow:0 0 0 10px rgba(255,212,0,0)}}
 
-@keyframes glow{0%,100%{text-shadow:0 0 18px rgba(255,212,0,.35)}
-50%{text-shadow:0 0 42px rgba(255,212,0,.75)}}
+@keyframes glow{0%,100%{text-shadow:0 0 12px rgba(255,212,0,.28)}}
 
 @keyframes kb{from{transform:scale(1.18)}
 to{transform:scale(1)}}
@@ -462,3 +461,16 @@ html,body{overflow-x:clip}
 @media (max-width:900px){.pgrid{grid-template-columns:1fr}.pcard.hot{order:-1;transform:none;margin-top:14px}}
 @media (max-width:520px){.prow{grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px}.prow .pricem{grid-row:2;grid-column:1}.prow b{grid-row:1/3;grid-column:2;font-size:22px;min-width:0}}
 .fcard{will-change:transform;backface-visibility:hidden}.fcard img{background:#161616}
+
+/* ===== ostré písmo: méně záře ===== */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+[data-theme="neon"] h2,[data-theme="neon"] .hero-h1 .ln:last-child span,#flex>div h2{text-shadow:none !important}
+.hero-h1 .ln:last-child span{text-shadow:0 0 12px rgba(255,212,0,.28) !important}
+.fx-res .hl b,.nB .mega .big,.pv,.ig-text b,[data-theme="neon"] .hb:hover .hb-v,.top h1 span{text-shadow:none !important}
+.hero-h1 .ln>span{will-change:auto}
+/* ===== GSAP režim: CSS animace vypnuté, řídí je anim.js ===== */
+.gs .intro *,.gs .intro>div,.gs .hero-h1 .ln>span,.gs .hero-in>*,.gs .hero-bar,.gs .hero-img,.gs .hero-badge{animation:none !important}
+.gs .nB .mega{transition:none;pointer-events:auto;transform:none}
+.gs .fcard{transition:box-shadow .3s,border-color .3s;will-change:transform}
+.gs .fcard:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px -10px var(--acc)}
+.gs .hero-badge{transform:rotate(-8deg)}
