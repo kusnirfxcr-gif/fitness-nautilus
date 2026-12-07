@@ -411,3 +411,26 @@ body.menu-open{overflow:hidden}
 .newsbar a:hover{text-decoration:underline}
 .nb-dot{width:8px;height:8px;border-radius:50%;background:#0A0A0A;flex:none;animation:pulse 2s infinite}
 .newsbar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(10,10,10,.1);color:#0A0A0A;font-size:20px;line-height:1;cursor:pointer}
+
+/* ===== zarovnání a všechna rozlišení ===== */
+html,body{overflow-x:clip}
+.nB .in{max-width:1280px;padding:14px 24px}
+.nB .mega{padding-left:max(24px,calc((100vw - 1280px)/2 + 24px));padding-right:max(24px,calc((100vw - 1280px)/2 + 24px))}
+@media (max-width:1240px){.nB .hsoc{display:none}.nB nav a{font-size:19px;padding:8px 9px}}
+@media (max-width:1080px){.nB nav a{font-size:17px;padding:6px 7px}.nB nav a.vg{padding:7px 12px;margin:0 3px}.nB .in{gap:14px}}
+@media (max-width:980px){.nB .hsoc{display:flex}}
+@media (max-width:520px){.nB .hsoc{display:none}.nB .in{padding:10px 16px;gap:8px}.nB .logo img{height:32px !important}}
+.ig-head{min-width:0}
+.ig-prof{display:flex;align-items:center;gap:12px;min-width:0;flex:1;color:#F5F5F0 !important;text-decoration:none}
+.ig-prof:hover b{text-decoration:underline}
+.ig-name{min-width:0}
+.ig-name b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ig-follow{flex:none;margin-left:0}
+@media (max-width:760px){#trener [style*="border: 2px solid #FFD400"]{inset:12px -6px -12px 12px !important}.hero-in{padding-left:20px;padding-right:20px}.hero-bar{padding:0 20px}}
+@media (max-width:360px){.fx-opts{grid-template-columns:1fr}.fx-res{grid-template-columns:1fr}.hero-bar{grid-template-columns:1fr}.langsw button{padding:6px 8px}}
+[style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 0 1"]{min-width:0}.fin{width:100%;min-width:0;box-sizing:border-box}#leadForm{min-width:0}@media (max-width:360px){#leadForm{padding:22px 16px !important}}
+@media (max-width:1100px) and (min-width:761px){
+.hero-img{width:100%;opacity:.42;object-position:70% 40%;-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 40%);mask-image:linear-gradient(to top,transparent 0%,#000 40%);-webkit-mask-composite:source-over;mask-composite:add;animation-name:heroInT}
+@keyframes heroInT{from{opacity:0}to{opacity:.42}}
+.hero-badge{display:none}
+}
