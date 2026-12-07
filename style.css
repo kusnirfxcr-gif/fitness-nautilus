@@ -539,3 +539,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .k-chips{gap:8px}.k-chips span{padding:8px 12px}
   .kc h3{font-size:24px}
 }
+/* karty nakopávačů bez obrysu po kliknutí */
+.vg-card,.vg-card:focus{outline:none !important}
+.vg-card:focus-visible{outline:2px solid #FFD400 !important;outline-offset:6px;border-radius:26px}
