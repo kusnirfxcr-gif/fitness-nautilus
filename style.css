@@ -128,9 +128,9 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (max-width:520px){.hb{padding:14px}.hero-badge{top:18px;right:14px;width:84px}}
 .sico{transition:transform .2s}.sico:hover{transform:translateY(-3px) scale(1.07)}
 header>div{transition:padding .3s}
-header img{transition:height .3s}
+header .logo img{transition:height .3s}
 header.scrolled>div{padding-top:8px !important;padding-bottom:8px !important}
-header.scrolled img{height:32px !important}
+header.scrolled .logo img{height:32px !important}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.hide-m{display:none !important}header>div{flex-wrap:nowrap !important}.hero-badge{display:none}}
