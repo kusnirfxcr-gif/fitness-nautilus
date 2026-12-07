@@ -64,3 +64,22 @@ var cio=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isInt
 function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(end-from)*e)+rest;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
 document.querySelectorAll('.cnt').forEach(function(e){cio.observe(e);});
 })();
+(function(){
+var P=[
+{img:'assets/ig-post.jpg',url:'https://www.instagram.com/reel/Dgk39H2owvI/',l:55,c:3,r:6,s:7,cap:'Hammer Strength Ground Base Combo Decline…',type:'REEL · INSTAGRAM',alt:'Trenér ve Fitness Nautilus ukazuje stroj Hammer Strength Ground Base Combo Decline'},
+{img:'assets/hs-sign.jpg',url:'https://www.instagram.com/fitnessnautilusvrchlabi/',l:21,c:0,r:1,s:2,cap:'#reels #instagram #vrchlabi #sport #fitness',type:'REEL · INSTAGRAM',alt:'Podsvícená cedule Official Hammer Strength Training Center'}
+];
+var card=document.getElementById('igPost');if(!card||P.length<2)return;
+var img=document.getElementById('igImg'),dots=card.querySelector('.ig-dots'),i=0,T,hover=false;
+P.forEach(function(_,k){var d=document.createElement('i');if(!k)d.className='on';dots.appendChild(d);});
+P.forEach(function(p){var im=new Image();im.src=p.img;});
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function show(n){i=n;var p=P[i];card.classList.add('swap');img.classList.add('swap');
+setTimeout(function(){img.src=p.img;img.alt=p.alt;card.href=p.url;set('igL',p.l);set('igL2',p.l);set('igC',p.c);set('igR',p.r);set('igS',p.s);set('igCap',p.cap);set('igType',p.type);
+set('igCm',p.c?'Zobrazit všechny komentáře ('+p.c+')':'Přidej komentář…');
+[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':'';});
+card.classList.remove('swap');img.classList.remove('swap');},450);}
+card.addEventListener('mouseenter',function(){hover=true;});card.addEventListener('mouseleave',function(){hover=false;});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);
+})();
