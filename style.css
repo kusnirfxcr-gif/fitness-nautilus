@@ -60,6 +60,9 @@ to{transform:scale(1)}}
 
 .lift:hover .muted{color:#0A0A0A !important}
 
+.soc{transition:background .2s,color .2s,border-color .2s}
+.soc:hover{background:#FFD400;color:#0A0A0A !important;border-color:#FFD400 !important}
+
 .btn{transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,212,0,.35);color:inherit}
 
