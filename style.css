@@ -189,13 +189,6 @@ animation:heroIn 2.4s 2.3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:.95;transform:scale(1)}}
 @media (max-width:760px){.hero-img{width:100%;opacity:.5;object-position:68% 40%;-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 45%);mask-image:linear-gradient(to top,transparent 0%,#000 45%);-webkit-mask-composite:source-over;mask-composite:add}@keyframes heroIn{from{opacity:0}to{opacity:.5}}}
 
-/* ===== přepínač návrhů ===== */
-.tswitch{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(14,14,14,.8);border:1px solid rgba(255,212,0,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif}
-.tswitch span{font-size:11px;font-weight:800;letter-spacing:2px;color:#B5B5AE;padding:0 8px}
-.tswitch i{font-style:normal}.tswitch button{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:999px;background:transparent;color:#F5F5F0;min-height:40px}
-.tswitch button[aria-pressed="true"]{background:#FFD400;color:#0A0A0A}
-@media (max-width:760px){.tswitch{right:10px;bottom:calc(92px + env(safe-area-inset-bottom));padding:4px}.tswitch span{font-size:9px;padding:0 4px 0 6px}.tswitch i{display:none}.tswitch button{padding:0;width:38px;min-height:38px;font-size:14px}}
-
 /* ===== společné: nic ostrého ===== */
 .hide-m,.btn,.vgbtn,.vg-tab{border-radius:999px !important}
 header a.hide-m{padding:11px 18px !important}
@@ -203,11 +196,7 @@ header a.hide-m{padding:11px 18px !important}
 #zacni>div{border-width:1px !important}
 section[aria-label="Fitness Nautilus v číslech"]>div>div,.lift,.hb,.item,figure,.mapbox,.vg-img{overflow:hidden}
 
-/* ===== NÁVRH 1 · GLASS ===== */
-[data-theme="glass"] .lift,[data-theme="glass"] section[aria-label="Fitness Nautilus v číslech"]>div>div,[data-theme="glass"] .item,[data-theme="glass"] #hammer [style*="background: #141414; border: 1px solid #2A2A2A"]{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.1) !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-[data-theme="glass"] .lift:hover{background:#FFD400 !important}
-
-/* ===== NÁVRH 2 · NEON ===== */
+/* ===== vzhled NEON ===== */
 [data-theme="neon"]{--r-lg:22px;--r-md:16px;--r-sm:12px}
 [data-theme="neon"] .lift,[data-theme="neon"] section[aria-label="Fitness Nautilus v číslech"]>div>div,[data-theme="neon"] .item,[data-theme="neon"] #hammer [style*="background: #141414; border: 1px solid #2A2A2A"],[data-theme="neon"] .hb{background:#0C0C0C !important;border:1px solid rgba(255,212,0,.35) !important;box-shadow:0 0 0 1px rgba(255,212,0,.05),0 0 24px -8px rgba(255,212,0,.35),inset 0 0 30px -18px rgba(255,212,0,.5) !important}
 [data-theme="neon"] .lift:hover{background:#0C0C0C !important;color:#F5F5F0 !important;border-color:#FFD400 !important;box-shadow:0 0 0 1px #FFD400,0 0 40px -4px rgba(255,212,0,.8),inset 0 0 40px -14px rgba(255,212,0,.7) !important}
@@ -228,25 +217,5 @@ section[aria-label="Fitness Nautilus v číslech"]>div>div,.lift,.hb,.item,figur
 [data-theme="neon"] #stroje h2{color:#FFD400}
 [data-theme="neon"] #stroje [style*="grid-template-columns: repeat(3"]>div{background:#F5F5F0 !important}
 
-/* ===== NÁVRH 3 · BENTO ===== */
-[data-theme="bento"]{--r-lg:34px;--r-md:26px;--r-sm:16px}
-[data-theme="bento"] .lift,[data-theme="bento"] section[aria-label="Fitness Nautilus v číslech"]>div>div,[data-theme="bento"] .item,[data-theme="bento"] #hammer [style*="background: #141414; border: 1px solid #2A2A2A"]{background:#161616 !important;border:0 !important;box-shadow:none !important}
-[data-theme="bento"] .lift:hover{background:#FFD400 !important;transform:translateY(-6px) scale(1.01)}
-[data-theme="bento"] section[aria-label="Fitness Nautilus v číslech"]>div>div:first-child{background:#FFD400 !important}
-[data-theme="bento"] section[aria-label="Fitness Nautilus v číslech"]>div>div:first-child span{color:#0A0A0A !important}
-[data-theme="bento"] #stroje{background:transparent !important;max-width:1280px;margin:0 auto;padding:0 20px}
-[data-theme="bento"] #stroje>div{background:#FFD400;border-radius:var(--r-lg)}
-[data-theme="bento"] #stroje [style*="grid-template-columns: repeat(3"]{border:0 !important;background:transparent !important;gap:10px !important}
-[data-theme="bento"] #stroje [style*="grid-template-columns: repeat(3"]>div{background:rgba(10,10,10,.08) !important;border-radius:var(--r-sm)}
-[data-theme="bento"] #veiny{max-width:1280px;margin-left:auto !important;margin-right:auto !important;border-radius:var(--r-lg)}
-[data-theme="bento"] .hb{background:#161616 !important;border:0 !important}
-[data-theme="bento"] figure figcaption{background:#FFFFFF !important;color:#0A0A0A !important}
-[data-theme="bento"] #flex>div,[data-theme="bento"] #zacni>div{border:0 !important}
-[data-theme="bento"] #zacni>div>form{background:#161616 !important}
-[data-theme="bento"] .fin{background:#0E0E0E;border-color:transparent}
-[data-theme="bento"] #trener [style*="border: 2px solid #FFD400"]{display:none}
-@media (min-width:761px){[data-theme="bento"] #veiny{margin-left:20px !important;margin-right:20px !important}}
-@media (min-width:1320px){[data-theme="bento"] #veiny{margin-left:auto !important;margin-right:auto !important}}
-[data-theme="glass"] #stroje .lift{background:rgba(10,10,10,.07) !important;border:0 !important;-webkit-backdrop-filter:none;backdrop-filter:none}
-[data-theme="glass"] #stroje [style*="grid-template-columns: repeat(3"]{background:transparent !important;border:0 !important;gap:10px !important}
-[data-theme="glass"] #stroje [style*="grid-template-columns: repeat(3"]>div{border-radius:var(--r-sm)}
+h2{line-height:1.12 !important}
+#flex span[style*="background: #0A0A0A"],#zacni span[style*="background: #0A0A0A"]{border-radius:999px;padding:8px 16px !important}
