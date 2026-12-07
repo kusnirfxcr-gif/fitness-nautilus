@@ -1,9 +1,10 @@
 (function(){
 var now=new Date(),wd=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
 var openAt=wd<5?390:450,isOpen=mins>=openAt&&mins<1260;
-var t=isOpen?'PRÁVĚ OTEVŘENO · DO 21:00':(mins<openAt?'DNES OTEVÍRÁME V '+(wd<5?'6:30':'7:30'):'ZÍTRA OTEVÍRÁME V '+(((wd+1)%7)<5?'6:30':'7:30'));
+var t=isOpen?'PRÁVĚ OTEVŘENO':(mins<openAt?'DNES OD '+(wd<5?'6:30':'7:30'):'ZÍTRA OD '+(((wd+1)%7)<5?'6:30':'7:30'));
+var th=document.getElementById('todayH'),ts=document.getElementById('todayS');if(th&&wd>=5){th.textContent='7:30–21:00';ts.textContent='v týdnu 6:30–21:00';}
 document.getElementById('statusText').textContent=t;
-document.getElementById('statusDot').style.background=isOpen?'#0A0A0A':'#B3261E';
+document.getElementById('statusDot').style.background=isOpen?'#3DDC84':'#FF5A4E';
 document.querySelectorAll('.day').forEach(function(d){if(+d.dataset.i===wd){d.style.background='#0A0A0A';d.style.color='#FFD400';}});
 var f=function(n){return n.toLocaleString('cs-CZ');};
 var r=document.getElementById('mes');
@@ -49,3 +50,17 @@ var body='Jméno: '+j+'\nTelefon: '+t+'\nZájem: '+z+(m?'\nZpráva: '+m:'')+'\n\
 location.href='mailto:stepan.domorad@seznam.cz?subject='+encodeURIComponent('Zájem z webu: '+z)+'&body='+encodeURIComponent(body);
 document.getElementById('formOk').textContent='Otevírá se ti e-mail s vyplněnou zprávou – stačí ho odeslat. Nebo rovnou zavolej na 777 822 881.';
 });})();
+(function(){
+var h=document.querySelector('header');
+function sc(){h&&h.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',sc,{passive:true});sc();
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=[];
+document.querySelectorAll('section:not(#top) > div, section:not(#top) > h2, footer > div').forEach(function(e){var p=getComputedStyle(e).position;if(p!=='absolute'&&p!=='fixed'&&!e.classList.contains('stars'))els.push(e);});
+document.querySelectorAll('.bento > figure, #galerie h2, .lift').forEach(function(e){if(els.indexOf(e)<0)els.push(e);});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){if(e.classList.contains('lift'))return;e.classList.add('rv');io.observe(e);});
+var cio=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;cio.unobserve(x.target);var el=x.target,m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;var end=+m[1],rest=m[2],t0=null,from=end>1000?end-60:0;
+function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(end-from)*e)+rest;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
+document.querySelectorAll('.cnt').forEach(function(e){cio.observe(e);});
+})();
