@@ -622,3 +622,7 @@ body.qz-on{overflow:hidden}
 .qz h3,.qz-price b{color:#F5F5F0}
 .qz h3.qz-res{color:#FFD400}
 .igpost:not(.reel) .ig-play{display:none}
+/* loga značek: zvednutá dlaždice se už neořízne */
+#stroje [style*="grid-template-columns: repeat(3"]{overflow:visible !important;background:transparent !important;border:0 !important;gap:10px !important;padding-top:8px}
+[data-theme="neon"] #stroje [style*="grid-template-columns: repeat(3"]>div{border-radius:var(--r-md);border:1px solid rgba(255,212,0,.25) !important;overflow:hidden}
+[data-theme="neon"] #stroje [style*="grid-template-columns: repeat(3"]>div:hover{transform:translateY(-6px);background:#FFFFFF !important;border-color:#FFD400 !important;box-shadow:0 0 0 1px #FFD400,0 18px 40px -14px rgba(255,212,0,.75) !important}
