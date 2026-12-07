@@ -105,3 +105,10 @@ var links=[].slice.call(document.querySelectorAll('.nB .nav a[href^="#"]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+x.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(function(l){var sec=document.querySelector(l.getAttribute('href'));if(sec)io.observe(sec);});}
 })();
+(function(){
+var b=document.getElementById('mBurger'),m=document.getElementById('mMenu');if(!b||!m)return;
+function set(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu');m.setAttribute('aria-hidden',!o);document.body.classList.toggle('menu-open',o);}
+b.addEventListener('click',function(){set(!m.classList.contains('on'));});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
