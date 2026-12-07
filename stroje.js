@@ -82,19 +82,23 @@
     m.el = a; grid.appendChild(a);
   });
 
-  var vis = S.slice();
+  var vis = S.slice(), revealST = null;
   function filter(noAnim) {
-    var state = g && Flip && !reduce && !noAnim ? Flip.getState(".mc") : null;
     vis = S.filter(function (m) { return (brand === "all" || m.b === brand) && (part === "all" || m.p.indexOf(part) > -1); });
+    var anim = g && !reduce && !noAnim;
+    if (anim) {
+      // zrušit odhalování při scrollu, aby nepřerušilo přeskládání
+      if (revealST) { revealST.forEach(function (t) { t.kill(); }); revealST = null; }
+      g.killTweensOf(".mc");
+    }
     S.forEach(function (m) { m.el.style.display = vis.indexOf(m) > -1 ? "" : "none"; });
     var n = vis.length; $("#count").innerHTML = "<b>" + n + (n === 1 ? " stroj" : n > 1 && n < 5 ? " stroje" : " strojů") + "</b>";
     $("#empty").style.display = n ? "none" : "block";
-    if (state) {
-      Flip.from(state, { duration: .55, ease: "power3.inOut", absolute: true, stagger: .015, scale: true,
-        onEnter: function (els) { return g.fromTo(els, { opacity: 0, scale: .85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .45, stagger: .03, ease: "back.out(1.4)" }); },
-        onLeave: function (els) { return g.to(els, { opacity: 0, scale: .85, duration: .3 }); } });
+    if (anim) {
+      var els = vis.map(function (m) { return m.el; });
+      g.fromTo(els, { opacity: 0, y: 26, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .5, stagger: .045, ease: "power3.out", clearProps: "transform" });
     }
-    if (ST) setTimeout(function () { ST.refresh(); }, 600);
+    if (ST) setTimeout(function () { ST.refresh(); }, 50);
   }
 
   /* detail stroje */
@@ -171,7 +175,7 @@
   g.from(".s-filter .wrap > *", { y: 16, opacity: 0, duration: .5, stagger: .08, delay: .7, ease: "power3.out", onComplete: movePill });
   if (!ST) return;
   g.set(".mc", { opacity: 0, y: 40 });
-  ST.batch(".mc", { start: "top 96%", once: true, onEnter: function (els) { g.to(els, { opacity: 1, y: 0, duration: .65, stagger: .06, ease: "power3.out", overwrite: true }); } });
+  revealST = ST.batch(".mc", { start: "top 96%", once: true, onEnter: function (els) { g.to(els, { opacity: 1, y: 0, duration: .65, stagger: .06, ease: "power3.out", clearProps: "transform" }); } });
   g.utils.toArray(".s-extra .xl li, .s-extra h2, .ph2 figure, .s-cta .box").forEach(function (el) {
     g.from(el, { y: 40, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
   });
