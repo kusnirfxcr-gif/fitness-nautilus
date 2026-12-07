@@ -5,10 +5,7 @@ a:hover{color:#FFD400}
 
 @keyframes introOut{to{transform:translateY(-100%)}}
 
-@keyframes slam{0%{transform:scale(3.2);opacity:0;filter:blur(14px)}
-60%{transform:scale(.94);opacity:1;filter:blur(0)}
-80%{transform:scale(1.03)}
-100%{transform:scale(1)}}
+@keyframes slam{0%{transform:scale(3.2);opacity:0;filter:blur(14px)}60%{transform:scale(.94);opacity:1;filter:blur(0)}80%{transform:scale(1.03);filter:none}100%{transform:none;opacity:1;filter:drop-shadow(0 0 26px rgba(255,212,0,.4))}}
 
 @keyframes shake{0%,100%{transform:none}
 20%{transform:translate(-8px,4px)}
