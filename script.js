@@ -123,3 +123,9 @@ document.getElementById('newsText').textContent=(en&&a.text_en)||a.text||'';
 document.getElementById('newsLink').href=a.odkaz||'#';bar.hidden=false;}).catch(function(){});
 document.getElementById('newsClose').addEventListener('click',function(){bar.hidden=true;try{localStorage.setItem('fnNews',key);}catch(e){}});
 })();
+(function(){
+// náhledy karet ve vějíři načíst dopředu, ať se panel otevře bez čekání
+function pre(){document.querySelectorAll('.fcard img').forEach(function(i){var x=new Image();x.decoding='async';x.src=i.src;if(x.decode)x.decode().catch(function(){});});}
+if(document.readyState==='complete')setTimeout(pre,600);else window.addEventListener('load',function(){setTimeout(pre,600);});
+var h=document.getElementById('siteHeader');if(h)h.addEventListener('mouseenter',pre,{once:true});
+})();
