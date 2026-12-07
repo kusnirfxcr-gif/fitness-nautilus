@@ -130,3 +130,8 @@ function pre(){document.querySelectorAll('.fcard img').forEach(function(i){var x
 if(document.readyState==='complete')setTimeout(pre,600);else window.addEventListener('load',function(){setTimeout(pre,600);});
 var h=document.getElementById('siteHeader');if(h)h.addEventListener('mouseenter',pre,{once:true});
 })();
+/* odkazy #zacni-instruktaz, #zacni-trenink, #zacni-mesicni, #zacni-flex předvyberou zájem ve formuláři */
+(function(){var M={instruktaz:'Instruktáž strojů zdarma',trenink:'Osobní trénink',mesicni:'Měsíční permanentka',flex:'Permanentka FLEX'};
+function pick(scroll){var m=location.hash.match(/^#zacni-(\w+)/);if(!m||!M[m[1]])return;var r=document.querySelector('input[name="zajem"][value="'+M[m[1]]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+var z=document.getElementById('zacni');if(z&&scroll)setTimeout(function(){z.scrollIntoView({behavior:'smooth'});},60);}
+window.addEventListener('hashchange',function(){pick(true);});pick(true);})();
