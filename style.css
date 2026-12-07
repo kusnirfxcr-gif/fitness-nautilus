@@ -263,3 +263,27 @@ h2{line-height:1.12 !important}
 .ig-dots{display:flex;justify-content:center;gap:6px;padding:0 0 16px}
 .ig-dots i{width:6px;height:6px;border-radius:50%;background:#3A3A36;transition:background .3s,width .3s}
 .ig-dots i.on{background:#FFD400;width:18px;border-radius:999px}
+
+/* ===== FLEX – jednoduchá kalkulačka ===== */
+.fx-q{margin:0;font-family:Anton,sans-serif;font-size:28px;text-transform:uppercase;letter-spacing:.5px;line-height:1.15}
+.fx-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx-opts button{border:1px solid rgba(255,212,0,.4);background:transparent;color:#F5F5F0;font:inherit;font-weight:800;font-size:14px;padding:14px 10px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;min-height:48px}
+.fx-opts button:hover{border-color:#FFD400}
+.fx-opts button[aria-pressed="true"]{background:#FFD400;color:#0A0A0A;border-color:#FFD400;box-shadow:0 0 22px -4px rgba(255,212,0,.8)}
+.fx-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.fx-months i{height:26px;border-radius:7px;transition:background .35s,box-shadow .35s}
+.fx-months i.u{background:#5A5A55}
+.fx-months i.r{background:#FFD400;box-shadow:0 0 12px -2px rgba(255,212,0,.7)}
+.fx-legend{display:flex;gap:18px;font-size:13px;color:#B5B5AE;margin-top:-10px}
+.fx-legend span{display:flex;align-items:center;gap:6px}
+.fx-legend i{width:12px;height:12px;border-radius:4px}
+.fx-legend i.u{background:#5A5A55}.fx-legend i.r{background:#FFD400}
+.fx-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx-res>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:#141414;border:1px solid rgba(255,255,255,.08)}
+.fx-res>div.hl{background:rgba(255,212,0,.08);border-color:rgba(255,212,0,.5)}
+.fx-res small{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#B5B5AE}
+.fx-res .hl small{color:#FFD400}
+.fx-res b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.1}
+.fx-res .hl b{color:#FFD400;text-shadow:0 0 18px rgba(255,212,0,.5)}
+.fx-res span{font-size:13px;color:#B5B5AE}
+.fx-note{margin:0;font-size:13px;color:#8E8E87}

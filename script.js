@@ -7,12 +7,17 @@ document.getElementById('statusText').textContent=t;
 document.getElementById('statusDot').style.background=isOpen?'#3DDC84':'#FF5A4E';
 document.querySelectorAll('.day').forEach(function(d){if(+d.dataset.i===wd){d.style.background='#0A0A0A';d.style.color='#FFD400';}});
 var f=function(n){return n.toLocaleString('cs-CZ');};
-var r=document.getElementById('mes');
-function calc(){var m=+r.value,paid=Math.min(Math.max(3,m)*1600,16800),ref=16800-paid;
-document.getElementById('mVal').textContent=m;document.getElementById('paid').textContent=f(paid);
-document.getElementById('refund').textContent=f(ref);document.getElementById('refundBig').textContent=f(ref);
-document.getElementById('barPaid').style.width=(paid/168)+'%';document.getElementById('barRefund').style.width=(ref/168)+'%';}
-r.addEventListener('input',calc);calc();
+var fxB=document.querySelectorAll('.fx-opts button'),fxM=document.querySelectorAll('.fx-months i');
+function fx(m){var paid=m>=12?16800:Math.max(3,m)*1600,ref=16800-paid;
+document.getElementById('fxPaid').textContent=f(paid)+' Kč';
+document.getElementById('fxPaidNote').textContent=m>=12?'celý rok = jen 1 400 Kč měsíčně':m+' × 1 600 Kč';
+document.getElementById('fxRef').textContent=f(ref)+' Kč';
+document.getElementById('fxRefLbl').textContent=m>=12?'Ušetříš oproti měsíční':'Vrátíme ti';
+if(m>=12){document.getElementById('fxRef').textContent='2 400 Kč';document.getElementById('fxRefNote').textContent='12 × 1 600 Kč by bylo 19 200 Kč';}
+else document.getElementById('fxRefNote').textContent='ze zaplacených 16 800 Kč';
+fxM.forEach(function(e,k){e.className=k<m?'u':'r';});
+fxB.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===m);});}
+fxB.forEach(function(b){b.addEventListener('click',function(){fx(+b.dataset.m);});});fx(6);
 var bs=document.getElementById('btnStd'),bd=document.getElementById('btnDisc');
 function setP(disc){document.querySelectorAll('.price').forEach(function(p){p.textContent=(disc?p.dataset.disc:p.dataset.std)+' Kč';});
 bs.style.background=disc?'transparent':'#FFD400';bs.style.color=disc?'#FFD400':'#0A0A0A';
