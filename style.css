@@ -510,3 +510,32 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .c-pay{flex-direction:column;align-items:flex-start;gap:10px}
 }
 .nointro .intro{display:none !important}
+/* rýžové kaše Veiny Galaxy */
+.kase{max-width:1280px;margin:0 auto;padding:clamp(72px,9vw,120px) 24px 0}
+.k-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px}
+.k-lead{margin:0;max-width:440px;font-size:16px;line-height:1.65;color:#B5B5AE}
+.k-chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 28px}
+.k-chips span{display:inline-flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:#101010;font-size:13px;font-weight:600;color:#CFCFC8}
+.k-chips b{font-family:Anton,sans-serif;font-weight:400;font-size:18px;color:#FFD400;letter-spacing:.3px}
+.k-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kc{position:relative;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:26px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+.kc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 30px 70px -30px var(--c)}
+.kc-img{aspect-ratio:1;overflow:hidden;margin:8px 8px 0;border-radius:19px;background:#000}
+.kc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.kc:hover .kc-img img{transform:scale(1.06)}
+.kc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.kc h3{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1.05;text-transform:uppercase}
+.kc-en{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c)}
+.kc-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kc-m span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);font-size:11px;font-weight:700;letter-spacing:.5px;color:#A8A8A1;text-transform:uppercase}
+.kc-m b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;color:#F5F5F0;letter-spacing:.3px;text-transform:none}
+.k-note{margin:18px 0 0;font-size:13px;color:#8E8E87}
+.k-note a{color:#FFD400;font-weight:800;text-decoration:none;margin-left:8px}
+@media (max-width:980px){.k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){
+  .k-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px;scrollbar-width:none}
+  .k-grid::-webkit-scrollbar{display:none}
+  .kc{flex:0 0 78%;scroll-snap-align:center}
+  .k-chips{gap:8px}.k-chips span{padding:8px 12px}
+  .kc h3{font-size:24px}
+}

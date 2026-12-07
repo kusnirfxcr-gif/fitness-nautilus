@@ -52,7 +52,7 @@
   if (ST && !reduce) {
     var els = [];
     $$("section:not(#top) > div, section:not(#top) > h2, footer > div").forEach(function (e) { var p = getComputedStyle(e).position; if (p !== "absolute" && p !== "fixed" && !e.classList.contains("stars")) els.push(e); });
-    $$(".bento > figure, .pcard, .prow, .lift:not(#stroje .lift)").forEach(function (e) { if (els.indexOf(e) < 0) els.push(e); });
+    $$(".bento > figure, .pcard, .prow, .kc, .k-chips > span, .lift:not(#stroje .lift)").forEach(function (e) { if (els.indexOf(e) < 0) els.push(e); });
     g.set(els, { opacity: 0, y: 40 });
     ST.batch(els, { start: "top 96%", once: true, interval: .1, onEnter: function (b) { g.to(b, { opacity: 1, y: 0, duration: .8, ease: "power3.out", stagger: .08, overwrite: true, clearProps: "transform" }); } });
     // počítadla
