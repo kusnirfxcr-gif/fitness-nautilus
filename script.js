@@ -39,6 +39,7 @@ set(document.getElementById('vgTitle'),'text-shadow: 0 0 40px '+acc+', 0 0 90px 
 set(document.getElementById('vgRing'),'border-color: '+acc+'; box-shadow: 0 0 40px '+acc+', inset 0 0 30px '+acc+';');}
 function start(){clearInterval(T);T=setInterval(function(){A=(A+1)%5;render();},4200);}
 function go(i){A=(i+5)%5;render();start();}
+window.vgGo=go;
 q('.vg-card,.vg-tab').forEach(function(e){e.addEventListener('click',function(){go(+e.dataset.i);});});
 document.getElementById('vgPrev').addEventListener('click',function(){go(A-1);});
 document.getElementById('vgNext').addEventListener('click',function(){go(A+1);});
@@ -56,7 +57,7 @@ location.href='mailto:stepan.domorad@seznam.cz?subject='+encodeURIComponent('Zá
 document.getElementById('formOk').textContent='Otevírá se ti e-mail s vyplněnou zprávou – stačí ho odeslat. Nebo rovnou zavolej na 777 822 881.';
 });})();
 (function(){
-var h=document.querySelector('header');
+var h=document.getElementById('siteHeader');
 function sc(){h&&h.classList.toggle('scrolled',window.scrollY>40);}
 window.addEventListener('scroll',sc,{passive:true});sc();
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
@@ -87,4 +88,18 @@ card.classList.remove('swap');img.classList.remove('swap');},450);}
 card.addEventListener('mouseenter',function(){hover=true;});card.addEventListener('mouseleave',function(){hover=false;});
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);
+})();
+(function(){
+var nav=document.getElementById('vgNav'),mega=document.getElementById('megaVG'),hdr=document.getElementById('siteHeader');if(!nav||!mega)return;
+var t;function open(o){clearTimeout(t);mega.classList.toggle('on',o);nav.setAttribute('aria-expanded',o);}
+nav.addEventListener('mouseenter',function(){open(true);});nav.addEventListener('focus',function(){open(true);});
+mega.addEventListener('mouseenter',function(){clearTimeout(t);});
+hdr.addEventListener('mouseleave',function(){t=setTimeout(function(){open(false);},180);});
+document.querySelectorAll('.nB .nav a:not(.vg)').forEach(function(a){a.addEventListener('mouseenter',function(){open(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
+mega.querySelectorAll('[data-vg]').forEach(function(a){a.addEventListener('click',function(){open(false);if(window.vgGo)setTimeout(function(){window.vgGo(+a.dataset.vg);},300);});});
+// aktivní sekce v menu
+var links=[].slice.call(document.querySelectorAll('.nB .nav a[href^="#"]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+x.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(function(l){var sec=document.querySelector(l.getAttribute('href'));if(sec)io.observe(sec);});}
 })();
