@@ -79,18 +79,18 @@
     var p = document.getElementById(a.dataset.mega); if (!p || (cur && cur.p === p)) return;
     var prev = cur; cur = { a: a, p: p };
     trig.forEach(function (t) { t.setAttribute("aria-expanded", t === a); });
-    if (prev) g.to(prev.p, { autoAlpha: 0, y: -6, duration: .16, ease: "power2.in", overwrite: true });
-    g.fromTo(p, { autoAlpha: 0, y: prev ? 6 : -10 }, { autoAlpha: 1, y: 0, duration: prev ? .28 : .35, delay: prev ? .08 : 0, ease: "power3.out", overwrite: true });
+    if (prev) { g.killTweensOf(cards(prev.p)); g.set(prev.p, { autoAlpha: 0, y: 0, overwrite: true }); }
+    g.fromTo(p, { autoAlpha: prev ? 1 : 0, y: prev ? 0 : -10 }, { autoAlpha: 1, y: 0, duration: prev ? 0 : .35, ease: "power3.out", overwrite: true });
     var cs = cards(p);
     if (cs.length) {
       g.set(cs, { x: 0, rotation: 0, y: 40, opacity: 0, scale: .9 });
       cs.forEach(function (c, k) {
         var i = parseFloat(c.style.getPropertyValue("--i")) || 0, d = parseFloat(c.style.getPropertyValue("--d")) || 0;
-        g.to(c, { x: i * FAN.s, rotation: i * FAN.rot, y: d * 14, opacity: 1, scale: 1, duration: .6, delay: (prev ? .1 : .05) + Math.abs(i) * .05, ease: "back.out(1.5)", overwrite: true });
+        g.to(c, { x: i * FAN.s, rotation: i * FAN.rot, y: d * 14, opacity: 1, scale: 1, duration: .6, delay: (prev ? 0 : .05) + Math.abs(i) * .05, ease: "back.out(1.5)", overwrite: true });
       });
     }
     var other = $$(".tcard, .steps > div, .ptiles > a, .kbig > a, .list > a", p);
-    if (other.length) g.fromTo(other, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .04, delay: prev ? .1 : .05, ease: "power2.out", overwrite: true });
+    if (other.length) g.fromTo(other, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .04, delay: prev ? 0 : .05, ease: "power2.out", overwrite: true });
   }
   function closeAll() {
     clearTimeout(timer); want = null; if (!cur) return;
@@ -98,9 +98,18 @@
     cur.a.setAttribute("aria-expanded", "false"); cur = null;
   }
   // záměr: panel se přepne, až se kurzor na položce zastaví (žádné blikání při přejíždění)
+  // panel se otevře, až myš na položce zastaví; při projíždění přes jiné položky se nic neotevře
+  var since = 0;
+  function arm(a, ms) { clearTimeout(timer); timer = setTimeout(function () { if (want === a) openP(a); }, ms); }
   trig.forEach(function (a) {
-    a.addEventListener("mouseenter", function () { clearTimeout(closeT); clearTimeout(timer); want = a; timer = setTimeout(function () { if (want === a) openP(a); }, cur ? 140 : 90); });
+    a.addEventListener("mouseenter", function () { clearTimeout(closeT); want = a; since = Date.now(); arm(a, cur ? 160 : 120); });
+    a.addEventListener("mousemove", function () {
+      if (want !== a || (cur && cur.a === a)) return;
+      // dokud se myš hýbe, odkládáme; po 450 ms na položce otevřeme i při pomalém pohybu
+      if (Date.now() - since < 450) arm(a, cur ? 160 : 120);
+    });
     a.addEventListener("mouseleave", function () { if (want === a) { clearTimeout(timer); want = null; } });
+    a.addEventListener("click", function () { if (cur && cur.a === a) return; });
     a.addEventListener("focus", function () { openP(a); });
   });
   hdr.addEventListener("mouseleave", function () { clearTimeout(timer); closeT = setTimeout(closeAll, 220); });
