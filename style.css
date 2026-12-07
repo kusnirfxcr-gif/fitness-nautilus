@@ -474,3 +474,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .gs .fcard{transition:box-shadow .3s,border-color .3s;will-change:transform}
 .gs .fcard:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px -10px var(--acc)}
 .gs .hero-badge{transform:rotate(-8deg)}
+/* odkaz na stránku strojů */
+#stroje .btn.allm{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#0A0A0A;color:#FFD400;text-decoration:none;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:16px 24px;font-size:15px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+#stroje .btn.allm:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}

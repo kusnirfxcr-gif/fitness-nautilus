@@ -2,6 +2,7 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "strojů s fotkou a popisem": "machines with photos and descriptions", "Prohlédnout stroje": "Browse machines", "Všech 25 strojů s popisem": "All 25 machines explained",
     "Přijď si to vyzkoušet. Instruktáž strojů zdarma.": "Come and try it. Free machine intro.",
     "Jak k nám": "How to get here",
     "Nejčastější volba": "Most popular",

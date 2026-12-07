@@ -1,0 +1,93 @@
+/* Seznam strojů ve Fitness Nautilus.
+   Upravuješ tady: název, značku, partie, štítky a popisky (cs = česky, en = anglicky).
+   Fotky se zatím berou z původního webu fitness-nautilus.cz/media/uploads/ –
+   až se nahrají do složky assets/stroje/, stačí změnit IMG_BASE na "assets/stroje/". */
+window.FN_IMG_BASE = "https://www.fitness-nautilus.cz/media/uploads/";
+
+window.FN_STROJE = [
+  { b: "hs", n: "High Row", img: "high_row.jpg", p: ["zada"], t: ["plate", "iso", "top"],
+    cs: "Přítah shora šikmo dolů, opačná dráha než u Incline Press. Takový pohyb s jednoručkou ani na kladce nenapodobíš. Druhá rukojeť ti dovolí táhnout jednou rukou a druhou se zapřít.",
+    en: "A high-to-low pull on the opposite path to the Incline Press, a movement you can't copy with a dumbbell or cable. The extra handle lets you work one arm and brace with the other." },
+  { b: "hs", n: "Shoulder Press", img: "ramena.jpg", p: ["ramena"], t: ["plate", "iso", "top"],
+    cs: "Opěradlo skloněné na 40° tě drží pevně i při těžkých vahách a bezpečnostní pás šetří bedra. Každá ruka tlačí samostatně, takže slabší strana nemá kam utéct.",
+    en: "The 40° backrest keeps you locked in under heavy loads and the seat belt protects your lower back. Each arm presses on its own, so the weaker side can't hide." },
+  { b: "hs", n: "Horizontal Bench Press", img: "bench.jpg", p: ["hrudnik"], t: ["plate", "iso", "top"],
+    cs: "Bench bez osy a bez jističe. Opěradlo skloněné na 5° drží tělo stabilně, když jdeš na maximum, a ruce pracují každá zvlášť.",
+    en: "Bench pressing with no bar and no spotter. The 5° backrest keeps you stable when you go heavy, and each arm works independently." },
+  { b: "hs", n: "Wide Chest", img: "wide_chest.jpg", p: ["hrudnik"], t: ["plate", "iso", "top"],
+    cs: "Širší start a souběžnější dráha než u Decline Press. Sedne hlavně větším postavám a vnějšímu hrudníku.",
+    en: "A wider start and a more parallel path than the Decline Press. Great for bigger lifters and the outer chest." },
+  { b: "hs", n: "Leg Press", img: "leg.jpg", p: ["nohy"], t: ["plate", "top"],
+    cs: "Nohy na kotouče bez zátěže na páteř shora. Stehna, hýždě i hamstringy, klidně až do selhání.",
+    en: "Plate-loaded leg pressing with no load on your spine from above. Quads, glutes and hamstrings, right up to failure." },
+  { b: "hs", n: "Chest / Back", img: "chest_back.jpg", p: ["hrudnik", "zada"], t: ["plate", "iso"],
+    cs: "Dva stroje v jednom: tlak na hrudník a přítah na záda. Opěradlo pro tlaky je skloněné do 10°, takže míří na horní prsa. Přítah podhmatem jde hlavně do širokých zádových svalů.",
+    en: "Two machines in one: a chest press and a back row. The 10° backrest targets the upper chest, and the underhand pull goes mainly into the lats." },
+  { b: "hs", n: "Lateral Raise", img: "ramenaaa.jpg", p: ["ramena"], t: ["plate", "iso"],
+    cs: "Upažování s opěradlem na 25°, které srovná tělo přesně pro střední část ramen. Široká ramena bez švindlování.",
+    en: "Lateral raises with a 25° backrest that lines your body up for the side delts. Wider shoulders, no cheating." },
+  { b: "hs", n: "Super Horizontal Calf", img: "lytka.jpg", p: ["nohy"], t: ["plate"],
+    cs: "Lýtka v sedě, kde odpor nesou kyčle, a ne páteř. Pracuje dvojhlavý i šikmý lýtkový sval.",
+    en: "Seated calves where your hips take the load, not your spine. Works both the gastrocnemius and the soleus." },
+  { b: "hs", n: "Seated Biceps", img: "hammer.jpg", p: ["ruce"], t: ["plate"],
+    cs: "Bicepsový zdvih v sedě s oporou paží. Lokty zůstávají na místě, takže pracuje jen biceps.",
+    en: "Seated curls with your arms supported. Your elbows stay put, so only your biceps do the work." },
+  { b: "hs", n: "Smith Machine", img: "multi.jpg", p: ["nohy", "hrudnik", "ramena"], t: ["vedena"],
+    cs: "Osa ve vedení skloněném o 7°, takže dráha kopíruje přirozený pohyb. Unese 295 kg a startovní zátěž je jen 9 kg.",
+    en: "The bar runs on a 7° angle so the path follows your natural movement. It takes 295 kg and the starting weight is only 9 kg." },
+  { b: "hs", n: "HD Elite Half Rack", img: "klec.jpg", p: ["volne", "nohy"], t: ["volne"],
+    cs: "Masivní klec řady HD Elite na dřepy, bench i tlaky nad hlavu. Pro těžké série s osou.",
+    en: "A heavy-duty HD Elite rack for squats, bench and overhead presses. Built for heavy barbell work." },
+  { b: "hs", n: "Platform", img: "hammer-strength-hd-elite-6x8-platform-w-medium-insert-standard-hammer-logo.jpg", p: ["volne"], t: ["volne"],
+    cs: "Vzpěračská platforma Hammer Strength na mrtvé tahy a těžké tahy z podlahy. Kotouče můžeš pustit bez obav.",
+    en: "A Hammer Strength lifting platform for deadlifts and heavy pulls from the floor. Drop the plates without worry." },
+  { b: "hs", n: "Olympic Flat Bench", img: "benchpress.jpg", p: ["hrudnik", "volne"], t: ["volne"],
+    cs: "Klasický bench s olympijskou osou. Pevné stojany a stabilní lavice na těžké tlaky.",
+    en: "The classic bench with an Olympic bar. Solid uprights and a stable pad for heavy pressing." },
+  { b: "hs", n: "Olympic Military Bench", img: "ramena_klec.jpg", p: ["ramena", "volne"], t: ["volne"],
+    cs: "Tlaky s osou nad hlavu vsedě. Lavice drží záda pevně, takže se soustředíš jen na ramena.",
+    en: "Seated overhead barbell presses. The bench holds your back firm so you can focus on your shoulders." },
+  { b: "hs", n: "Adjustable Bench ProStyle", img: "lavicka.jpg", p: ["volne"], t: ["volne"],
+    cs: "Polohovací lavice od rovné po šikmou. Na jednoručky, tlaky i přítahy.",
+    en: "An adjustable bench from flat to incline. For dumbbells, presses and rows." },
+
+  { b: "lf", n: "Signature Hip Abduction", img: "abduction.jpg", p: ["nohy"], t: ["pin"],
+    cs: "Unožování vsedě na střední hýžďový sval a vnější stranu stehen. Rozsah si nastavíš podle sebe.",
+    en: "Seated abduction for the glute medius and outer thighs. Set the range to suit you." },
+  { b: "lf", n: "Leg Extension", img: "legexxxxx.jpg", p: ["nohy"], t: ["pin"],
+    cs: "Předkopávání na čtyřhlavý sval stehenní. Čistá izolace stehen bez zátěže na záda.",
+    en: "Leg extensions for the quads. Pure thigh isolation with no load on your back." },
+  { b: "lf", n: "Seated Leg Curl", img: "curl.jpg", p: ["nohy"], t: ["pin"],
+    cs: "Zakopávání vsedě. Stehna jsou zafixovaná a zadní strana stehen pracuje v celém rozsahu.",
+    en: "Seated leg curls. Your thighs are locked in and the hamstrings work through the full range." },
+  { b: "lf", n: "Triceps Press", img: "triceps.jpg", p: ["ruce"], t: ["pin"],
+    cs: "Tlaky na triceps vsedě po vedené dráze. Bezpečně až do propnutí.",
+    en: "Seated triceps presses on a guided path. Safe all the way to lockout." },
+  { b: "lf", n: "Biceps Curl", img: "biceps.jpg", p: ["ruce"], t: ["pin"],
+    cs: "Bicepsový zdvih s oporou paží a plynulým odporem po celé dráze.",
+    en: "Supported biceps curls with smooth resistance through the whole movement." },
+
+  { b: "nt", n: "Nitro Pullover", img: "pullover.jpg", p: ["zada"], t: ["pin", "legenda"],
+    cs: "Legenda Arthura Jonese, na které trénoval i Arnold Schwarzenegger. Rozsah pohybu v ramenou 250°, víc nikde nedostaneš.",
+    en: "Arthur Jones' legend, used by Arnold Schwarzenegger himself. 250° of shoulder range of motion – you won't get more anywhere." },
+  { b: "nt", n: "Nitro Compound Row", img: "nautilus-nitro-compound-row-001_1.jpg", p: ["zada"], t: ["pin"],
+    cs: "Přítahy vsedě s oporou hrudníku. Střed zad a zadní ramena bez zátěže na bedra.",
+    en: "Chest-supported seated rows. Mid back and rear delts with no strain on your lower back." },
+  { b: "nt", n: "Nitro Pec Fly", img: "pecfly.jpg", p: ["hrudnik"], t: ["pin"],
+    cs: "Rozpažování na prsní svaly po pevné dráze. Ideální tečka za tréninkem hrudníku.",
+    en: "Chest flyes on a fixed path. The perfect finisher for chest day." },
+  { b: "nt", n: "Nitro Bicep Curl", img: "nautilus-nitro-bicep-curl-upraveno.jpg", p: ["ruce"], t: ["pin"],
+    cs: "Bicepsový zdvih s oporou paží. Odpor zůstává stejný po celé dráze.",
+    en: "Supported biceps curls with even resistance from bottom to top." },
+  { b: "nt", n: "Nitro Plus Abdominal", img: "abdo.jpg", p: ["brucho"], t: ["pin"],
+    cs: "Zkracovačky vsedě se závažím. Břicho posílíš a za krk netaháš.",
+    en: "Weighted seated crunches. Train your abs without pulling on your neck." }
+];
+
+window.FN_ZNACKY = {
+  hs: { n: "Hammer Strength", logo: "assets/hs_logo.svg", c: "#FFD400" },
+  lf: { n: "Life Fitness", logo: "assets/brand-lifefitness.png", c: "#E4002B" },
+  nt: { n: "Nautilus", logo: "assets/brand-nautilus.png", c: "#3FA9F5" }
+};
+window.FN_PARTIE = { hrudnik: ["Hrudník", "Chest"], zada: ["Záda", "Back"], ramena: ["Ramena", "Shoulders"], nohy: ["Nohy", "Legs"], ruce: ["Ruce", "Arms"], brucho: ["Břicho", "Abs"], volne: ["Volné váhy", "Free weights"] };
+window.FN_STITKY = { plate: ["Na kotouče", "Plate-loaded"], iso: ["Každá ruka zvlášť", "Iso-lateral"], top: ["TOP 10 Hammer", "Hammer TOP 10"], pin: ["Závaží na kolíček", "Selectorized"], vedena: ["Vedená osa", "Guided bar"], volne: ["Volné váhy", "Free weights"], legenda: ["Legenda", "Legend"] };
