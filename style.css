@@ -137,3 +137,45 @@ header.scrolled img{height:32px !important}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.hide-m{display:none !important}header>div{flex-wrap:nowrap !important}.hero-badge{display:none}}
+
+/* ===== 2027 refresh: zaoblení, sklo, jemnější plochy ===== */
+:root{--r-lg:28px;--r-md:20px;--r-sm:14px}
+header{-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);background:rgba(10,10,10,.72) !important}
+.nav a{padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:rgba(255,212,0,.12);color:#FFD400}
+.nav{gap:6px !important}
+.btn,.vgbtn,.vg-tab,.hide-m,#btnStd,#btnDisc{border-radius:999px !important}
+#vgPrev,#vgNext{border-radius:50% !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+[role="group"][style*="border: 2px solid #FFD400"]{border-radius:999px;overflow:hidden;padding:4px;gap:4px}
+.lift{border-radius:var(--r-md);background:linear-gradient(180deg,#191919,#111111) !important;border-color:rgba(255,255,255,.08) !important}
+.lift:hover{box-shadow:0 20px 50px -20px rgba(255,212,0,.55)}
+figure.ph,.mapbox,.mapbox iframe{border-radius:var(--r-md)}
+.bento>figure{border-radius:var(--r-lg)}
+figure.ph figcaption{border-radius:999px;left:14px !important;bottom:14px !important;padding:8px 14px !important}
+.item{border-radius:var(--r-md)}
+.fin{border-radius:var(--r-sm) !important}
+.chip span{border-radius:999px}
+/* úvodní lišta */
+.hero-bar{gap:10px}
+.hb{border-radius:var(--r-md);border:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);background:rgba(16,16,16,.55)}
+.hb:hover{border-color:#FFD400}
+/* čísla */
+section[aria-label="Fitness Nautilus v číslech"]>div{gap:10px !important}
+section[aria-label="Fitness Nautilus v číslech"]>div>div{border-radius:var(--r-md);box-shadow:none !important;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#171717,#0F0F0F) !important}
+/* velké bloky */
+#flex>div,#zacni>div{border-radius:var(--r-lg);overflow:hidden}
+#flex>div>div[style*="background: #0A0A0A"]{border-radius:var(--r-md)}
+#hammer [style*="background: #141414; border: 1px solid #2A2A2A"]{border-radius:var(--r-lg);border-top:1px solid rgba(255,212,0,.6) !important;background:linear-gradient(160deg,#1A1A14,#111111) !important}
+#hammer figure{border-radius:var(--r-lg)}
+#cenik [style*="border: 1px solid #2A2A2A; padding: 18px 24px"]{border-radius:var(--r-md)}
+#stroje figure{border-radius:var(--r-md)}
+#stroje [style*="grid-template-columns: repeat(3"]{border-radius:var(--r-md);overflow:hidden}
+#trener [style*="inset: 0; background: #1E1E1E"]{border-radius:var(--r-lg)}
+#trener [style*="border: 2px solid #FFD400"]{border-radius:calc(var(--r-lg) + 6px)}
+#trener span[style*="border: 1px solid #3A3A36"],#hammer span[style*="border: 1px solid #3A3A36"]{border-radius:999px}
+.vg-img{border-radius:var(--r-lg) !important}
+/* plovoucí lišta na mobilu */
+@media (max-width:760px){
+.mbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(255,212,0,.5);border-radius:22px;overflow:hidden;padding-bottom:0;background:rgba(12,12,12,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+body{padding-bottom:90px}
+}
