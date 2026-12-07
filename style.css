@@ -621,3 +621,4 @@ body.qz-on{overflow:hidden}
 .qz .c-kick{padding-right:48px}
 .qz h3,.qz-price b{color:#F5F5F0}
 .qz h3.qz-res{color:#FFD400}
+.igpost:not(.reel) .ig-play{display:none}
