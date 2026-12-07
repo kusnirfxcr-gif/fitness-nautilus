@@ -4,9 +4,9 @@ Nový web posilovny Fitness Nautilus (Na Bělidle 900, Vrchlabí) v barvách žl
 
 ## Obsah
 
-- `index.html` – celá stránka (úvodní animace s logem Hammer Strength, otevírací doba 7 dní v týdnu, FLEX kalkulačka, ceník, stroje, galerie, trenér, kontakt)
+- `index.html` – celá stránka (úvodní animace s logem Hammer Strength, otevírací doba 7 dní v týdnu, FLEX kalkulačka, ceník, stroje, galerie, 3D karusel nakopávačů Veiny Galaxy, trenér, kontakt)
 - `style.css` – animace a responzivní pravidla
-- `script.js` – stav „právě otevřeno“, zvýraznění dnešního dne, FLEX kalkulačka, přepínač cen Klasické / ZTP · 65+
+- `script.js` – karusel Veiny Galaxy (automatické přepínání, šipky, záložky), stav „právě otevřeno“, zvýraznění dnešního dne, FLEX kalkulačka, přepínač cen Klasické / ZTP · 65+
 - `assets/` – fotky posilovny, logo Fitness Nautilus, loga značek strojů
 
 Žádný build ani závislosti. Stačí otevřít `index.html` v prohlížeči.

@@ -51,6 +51,19 @@ to{transform:scale(1)}}
 .ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .ph:hover img{transform:scale(1.08)}
 
+.stars{position:absolute;inset:-240px;background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.4px 1.4px at 170px 160px,#FFD400,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent);background-size:200px 200px;opacity:.7;animation:drift 70s linear infinite}
+
+.s2{background-size:330px 330px;opacity:.4;animation-duration:120s;animation-direction:reverse}
+
+@keyframes drift{to{transform:translate(200px,200px)}}
+@keyframes bob{0%,100%{translate:0 0}
+50%{translate:0 -14px}}
+@keyframes ring{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}
+50%{transform:translateX(-50%) scale(1.06);opacity:.55}}
+
+.vgbtn{transition:background .2s,color .2s}
+.vgbtn:hover{background:#FFD400 !important;color:#0A0A0A !important}
+
 @keyframes zoom{from{transform:scale(1.12)}
 to{transform:scale(1)}}
 
