@@ -544,3 +544,23 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .vg-card:focus-visible{outline:2px solid #FFD400 !important;outline-offset:6px;border-radius:26px}
 /* úvodní fotka výš, aby byl vidět nápis PLATE-LOADED nad dlaždicemi */
 @media (min-width:761px){.hero-img{object-position:60% 88%}}
+/* Google recenze v úvodu */
+.rev{width:360px;max-width:100%;box-sizing:border-box;margin-left:20px;padding:14px 16px 12px;border-radius:18px;background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:8px;color:#F5F5F0}
+.rv-h{display:flex;align-items:center;gap:8px;font-size:12px}
+.rv-st{display:inline-flex;gap:1px}
+.rv-h b{font-family:Anton,sans-serif;font-weight:400;font-size:18px;line-height:1}
+.rv-g{color:#B5B5AE;text-decoration:none;font-weight:600}
+.rv-g:hover{color:#fff;text-decoration:underline}
+.rv-q{color:#E6E6DF;text-decoration:none;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:60px}
+.rv-q:hover{color:#fff}
+.rv-f{display:flex;align-items:center;gap:8px}
+.rv-av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#0A0A0A;flex:none}
+.rv-n{font-size:12.5px;font-weight:700;color:#D9D9D2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rv-dots{display:flex;gap:4px;margin-left:auto}
+.rv-dots i{width:5px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+.rv-dots i.on{width:14px;background:#FFD400}
+.rv-b{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:transparent;color:#F5F5F0;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.rv-b:hover{background:#FFD400;color:#0A0A0A;border-color:#FFD400}
+.rev-m{display:none;margin-left:0}
+@media (max-width:1199px){#revTop{display:none}.rev-m{display:flex}}
+@media (max-width:520px){.rev-m{width:100%}}

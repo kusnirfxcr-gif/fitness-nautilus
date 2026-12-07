@@ -135,3 +135,36 @@ var h=document.getElementById('siteHeader');if(h)h.addEventListener('mouseenter'
 function pick(scroll){var m=location.hash.match(/^#zacni-(\w+)/);if(!m||!M[m[1]])return;var r=document.querySelector('input[name="zajem"][value="'+M[m[1]]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
 var z=document.getElementById('zacni');if(z&&scroll)setTimeout(function(){z.scrollIntoView({behavior:'smooth'});},60);}
 window.addEventListener('hashchange',function(){pick(true);});pick(true);})();
+/* Google recenze v úvodu (skutečné recenze z Map Google, 5 hvězdiček) */
+(function(){
+var URL='https://www.google.com/maps/place/Fitness+Nautilus/data=!4m7!3m6!1s0x470e9539799f9ee9:0xdba43d6ada3f5c6f!8m2!3d50.6163775!4d15.6225229!9m1!1b1';
+var R=[
+['Martin Hlavatý','Plánovaná zastávka z dovolené byla nad moje očekávání, z fotek super na živo absolutně perfektní ✅👌, atmosféra, prostředí, milá obsluha a ta neuvěřitelná variabilita strojů, za mě 10 z 10, doporučuji navštívit 👍'],
+['Radka Trutnovská','Asi zatím nejčistší fitko, které jsem kdy navštívila. I v průběhu otvírací doby je tam stále někdo s vysavačem, udržují to tam v maximální čistotě. … Spousta strojů, které nejsou běžné a dovolují procvičit určité partie zase jinak. Za mě velkej palec nahoru a jen tak dál.'],
+['Petr Štěpánek','Fitko budovane srdcem s usmevavou obsluhou. 👍🏼 A vybaveni? Vsechno co Nautilus vyrabi. 💪 Spis nez fitko to je show room Nautilu :-)'],
+['Olaf Olaf','Vybavení absolutní bomba, je fakt poznat, že majitel závodí, protože tohle se jen tak nevidí. Fitko čisté, nádhera. …']
+];
+var C=['#FFD400','#4DA3FF','#FF5A1F','#3FD68A'];
+var star='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>';
+var stars=star+star+star+star+star;
+var arrow=function(d){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?'M15 18l-6-6 6-6':'M9 18l6-6-6-6')+'"/></svg>';};
+var boxes=[document.getElementById('revTop'),document.getElementById('revMob')].filter(Boolean);
+if(!boxes.length)return;
+boxes.forEach(function(b){
+ b.innerHTML='<div class="rv-h"><span class="rv-st">'+stars+'</span><b>4,9</b><a class="rv-g" href="'+URL+'" target="_blank" rel="noopener">185 hodnocení na Googlu</a></div>'+
+ '<a class="rv-q" href="'+URL+'" target="_blank" rel="noopener"><span class="rv-t"></span></a>'+
+ '<div class="rv-f"><span class="rv-av"></span><span class="rv-n"></span><span class="rv-dots"></span><button type="button" class="rv-b" data-d="-1" aria-label="Předchozí recenze">'+arrow(-1)+'</button><button type="button" class="rv-b" data-d="1" aria-label="Další recenze">'+arrow(1)+'</button></div>';
+ var dots=b.querySelector('.rv-dots'); R.forEach(function(){dots.appendChild(document.createElement('i'));});
+ b.querySelectorAll('.rv-b').forEach(function(x){x.addEventListener('click',function(){go(i+ +x.dataset.d,true);});});
+ b.addEventListener('mouseenter',function(){hold=true;}); b.addEventListener('mouseleave',function(){hold=false;});
+});
+var i=0,hold=false,T;
+function paint(){boxes.forEach(function(b){var r=R[i];b.querySelector('.rv-t').textContent='„'+r[1]+'“';b.querySelector('.rv-n').textContent=r[0];var av=b.querySelector('.rv-av');av.textContent=r[0].charAt(0);av.style.background=C[i%C.length];b.querySelectorAll('.rv-dots i').forEach(function(d,k){d.className=k===i?'on':'';});});}
+function go(n,user){i=(n+R.length)%R.length;
+ var g=window.gsap; if(g&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var els=boxes.map(function(b){return b.querySelectorAll('.rv-q,.rv-av,.rv-n');});
+  g.to(els.flat?els.map(function(e){return Array.prototype.slice.call(e);}).flat():els,{opacity:0,y:-8,duration:.18,ease:'power2.in',onComplete:function(){paint();g.fromTo(boxes.map(function(b){return Array.prototype.slice.call(b.querySelectorAll('.rv-q,.rv-av,.rv-n'));}).flat(),{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:'power3.out'});}});}
+ else paint();
+ if(user){clearInterval(T);T=setInterval(tick,7000);}}
+function tick(){if(!hold&&!document.hidden)go(i+1);}
+paint();T=setInterval(tick,7000);
+})();
