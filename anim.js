@@ -123,9 +123,29 @@
     var p = f.closest(".mega");
     f.addEventListener("mouseenter", function () { if (cur && cur.p === p) fanPose(p, true); });
     f.addEventListener("mouseleave", function () { if (cur && cur.p === p) fanPose(p, false); });
-    cards(f).forEach(function (c) {
-      c.addEventListener("mouseenter", function () { var i = parseFloat(c.style.getPropertyValue("--i")) || 0; g.to(c, { x: i * FAN.s2, rotation: 0, y: -46, scale: 1.12, zIndex: 20, duration: .4, ease: "back.out(2)", overwrite: "auto" }); });
-      c.addEventListener("mouseleave", function () { var i = parseFloat(c.style.getPropertyValue("--i")) || 0, d = parseFloat(c.style.getPropertyValue("--d")) || 0; g.to(c, { x: i * FAN.s2, rotation: i * FAN.rot2, y: d * 22, scale: 1, zIndex: 5 - Math.round(Math.abs(i) * 2), duration: .4, ease: "power3.out", overwrite: "auto" }); });
+    // vybraná karta se určuje podle polohy myši nad celým vějířem, ne podle karty pod kurzorem
+    // (zvednutá karta by jinak z kurzoru ujela a problikávala)
+    var cs = cards(f), act = -1;
+    var I = cs.map(function (c) { return parseFloat(c.style.getPropertyValue("--i")) || 0; });
+    var D = cs.map(function (c) { return parseFloat(c.style.getPropertyValue("--d")) || 0; });
+    function lift(k) {
+      if (k === act) return; act = k;
+      cs.forEach(function (c, j) {
+        c.classList.toggle("on", j === k);
+        if (j === k) g.to(c, { x: I[j] * FAN.s2, rotation: 0, y: -40, scale: 1.1, zIndex: 20, duration: .4, ease: "back.out(1.8)", overwrite: "auto" });
+        else g.to(c, { x: I[j] * FAN.s2, rotation: I[j] * FAN.rot2, y: D[j] * 22, scale: 1, zIndex: 10 - Math.round(Math.abs(I[j]) * 2), duration: .4, ease: "power3.out", overwrite: "auto" });
+      });
+    }
+    f.addEventListener("mousemove", function (e) {
+      if (!(cur && cur.p === p)) return;
+      var r = f.getBoundingClientRect(), cx = r.left + r.width / 2, rel = (e.clientX - cx) / FAN.s2;
+      var best = 0, bd = 1e9; I.forEach(function (v, j) { var d = Math.abs(v - rel); if (d < bd) { bd = d; best = j; } });
+      lift(best);
+    });
+    f.addEventListener("mouseleave", function () { act = -1; cs.forEach(function (c) { c.classList.remove("on"); }); });
+    f.addEventListener("click", function (e) {
+      if (act < 0) return; var c = cs[act]; if (e.target.closest(".fcard") === c) return;
+      e.preventDefault(); c.click();
     });
   });
   $$("#megaVG [data-vg]").forEach(function (a) { a.addEventListener("click", function () { if (window.vgGo) setTimeout(function () { window.vgGo(+a.dataset.vg); }, 300); }); });
