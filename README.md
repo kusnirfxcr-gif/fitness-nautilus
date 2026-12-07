@@ -23,3 +23,17 @@ Settings → Pages → Source: *Deploy from a branch* → branch `main`, složka
 - fotka Štěpána Domoráda (sekce Trenér)
 - mapa Google Maps (sekce Kontakt)
 - označení „oficiální Hammer Strength gym“ používat jen se souhlasem značky / distributora
+
+## Jak upravit pruh s aktualitami (bez programování)
+
+Na GitHubu otevři soubor `aktuality.json`, klikni na tužku (Edit) a uprav:
+
+- `"zobrazit": true` / `false` – zapne nebo vypne žlutý pruh nahoře
+- `"nadpis"` a `"text"` – co se zobrazí (česky), `"nadpis_en"` a `"text_en"` – anglicky
+- `"odkaz"` – kam pruh vede (např. `#cenik`, `#flex` nebo celá adresa)
+
+Ulož přes „Commit changes“. Za minutu se změna objeví na webu.
+
+## Angličtina
+
+Přepínač CZ / EN je v hlavičce. Překlady jsou v souboru `i18n.js` (řádky `"česky": "anglicky"`). Odkaz rovnou v angličtině: `?lang=en`.

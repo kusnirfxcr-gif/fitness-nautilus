@@ -112,3 +112,14 @@ b.addEventListener('click',function(){set(!m.classList.contains('on'));});
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
+(function(){
+var bar=document.getElementById('newsBar');if(!bar||!window.fetch)return;
+var key='';
+fetch('aktuality.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
+if(!a||!a.zobrazit)return;var en=document.documentElement.lang==='en';
+key=(a.nadpis||'')+(a.text||'');try{if(localStorage.getItem('fnNews')===key)return;}catch(e){}
+document.getElementById('newsTitle').textContent=(en&&a.nadpis_en)||a.nadpis||'';
+document.getElementById('newsText').textContent=(en&&a.text_en)||a.text||'';
+document.getElementById('newsLink').href=a.odkaz||'#';bar.hidden=false;}).catch(function(){});
+document.getElementById('newsClose').addEventListener('click',function(){bar.hidden=true;try{localStorage.setItem('fnNews',key);}catch(e){}});
+})();
