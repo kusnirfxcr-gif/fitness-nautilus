@@ -687,3 +687,12 @@ body.qz-on{overflow:hidden}
   [data-mh="n2"] .hero{min-height:0}
   [data-mh="n1"] .spot,[data-mh="n2"] .spot{display:none}
 }
+@media (max-width:760px){
+  [data-mh="n3"] .hs-wrap,[data-mh="n4"] .hs-wrap{position:relative;inset:auto;height:84vw;max-height:440px;flex:none}
+  [data-mh="n3"] .hero-img,[data-mh="n4"] .hero-img{width:100%;height:100%;object-fit:cover;opacity:1 !important;-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 30%);mask-image:linear-gradient(to top,transparent 0%,#000 30%)}
+  [data-mh="n3"] .hero-img{content:url(assets/hero-mobil-rucnik.jpg);object-position:50% 40%}
+  [data-mh="n4"] .hero-img{content:url(assets/hero-mobil-trhacky.jpg);object-position:50% 50%}
+  [data-mh="n3"] .hero-in,[data-mh="n4"] .hero-in{margin-top:-60px;padding-top:0}
+  [data-mh="n3"] .hero,[data-mh="n4"] .hero{min-height:0}
+  [data-mh="n3"] .spot,[data-mh="n4"] .spot{display:none}
+}
