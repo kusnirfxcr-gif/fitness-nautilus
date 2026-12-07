@@ -17,7 +17,7 @@
 <script>(function(){var d=document.documentElement,seen=false;try{seen=sessionStorage.getItem("fnIntro")==="1";sessionStorage.setItem("fnIntro","1");}catch(e){}if(seen||location.hash)d.classList.add("nointro");})();document.documentElement.classList.add("gs");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("gs");},3000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796674629">
+<link rel="stylesheet" href="style.css?v=1796674862">
 </head>
 <body>
 <div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -200,9 +200,11 @@
 <section id="cenik" class="cenik">
 <div class="c-head">
 <div><span class="c-kick">Ceník · bez zápisného</span><h2 class="c-h2">Vyber si, jak<br><span>budeš chodit.</span></h2></div>
+<div class="c-right"><button type="button" class="qz-open"><span>Nevíš, kterou?</span><b>Test na 3 kliky</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="c-tg" role="group" aria-label="Typ ceny">
 <button type="button" id="btnStd" aria-pressed="true" style="border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 14px 22px; background: #FFD400; color: #0A0A0A">KLASICKÉ</button>
 <button type="button" id="btnDisc" aria-pressed="false" style="border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 14px 22px; background: transparent; color: #FFD400">ZTP · 65+</button>
+</div>
 </div>
 </div>
 <div class="pgrid">
@@ -517,8 +519,10 @@
 </nav>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="i18n.js?v=1796674629"></script>
-<script src="script.js?v=1796674629"></script>
-<script src="anim.js?v=1796673597"></script>
+<script src="i18n.js?v=1796674813"></script>
+<script src="script.js?v=1796674813"></script>
+<script src="anim.js?v=1796674813"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="fx.js?v=1796674813"></script>
 </body>
 </html>

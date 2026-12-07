@@ -195,3 +195,8 @@ body.md-on{overflow:hidden}
   .langsw button{padding:6px 8px}
 }
 @media (max-width:400px){.sh .cta{display:none}}
+/* naklápěcí karty */
+.tilt{transform-style:preserve-3d;transition-property:border-color,box-shadow !important}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.12),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .35s;z-index:3}
+.tilt:hover::after{opacity:1}
+.mc.tilt:hover{transform:none}
