@@ -91,6 +91,19 @@ set('igCm',p.c?'Zobrazit všechny komentáře ('+p.c+')':'Přidej komentář…'
 [].forEach.call(dots.children,function(d,k){d.className=k===i?'on':'';});
 card.classList.remove('swap');img.classList.remove('swap');},450);}
 card.addEventListener('mouseenter',function(){hover=true;});card.addEventListener('mouseleave',function(){hover=false;});
+/* ruční přepínání: tečky a šipky */
+var media=card.querySelector('.ig-media');
+var mk=function(cls,lbl,d){var b=document.createElement('span');b.className='ig-nav '+cls;b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('aria-label',lbl);
+ b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?'M15 18l-6-6 6-6':'M9 18l6-6-6-6')+'"/></svg>';
+ var go=function(e){e.preventDefault();e.stopPropagation();manual((i+d+P.length)%P.length);};
+ b.addEventListener('click',go);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(e);});media.appendChild(b);};
+mk('ig-prev','Předchozí příspěvek',-1);mk('ig-next','Další příspěvek',1);
+dots.removeAttribute('aria-hidden');
+[].forEach.call(dots.children,function(d,k){d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Příspěvek '+(k+1));
+ var go=function(e){e.preventDefault();e.stopPropagation();if(k!==i)manual(k);};d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(e);});});
+function manual(n){show(n);clearInterval(T);T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);}
+var sx=null;media.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+media.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){manual((i+(dx<0?1:-1)+P.length)%P.length);}});
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);
 })();

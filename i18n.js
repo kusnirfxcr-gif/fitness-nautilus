@@ -2,6 +2,7 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "Předchozí příspěvek": "Previous post", "Další příspěvek": "Next post",
     "PŘÍSPĚVEK · INSTAGRAM": "POST · INSTAGRAM",
     "185 hodnocení na Googlu": "185 reviews on Google", "Další recenze": "Next review", "Předchozí recenze": "Previous review", "Zobrazit na Googlu": "See on Google", 
     "Novinka na baru · Veiny Galaxy": "New at the bar · Veiny Galaxy", "Rýžové kaše.": "Cream of Rice.", "Sacharidy, co chutnají.": "Carbs that taste great.", "Cream of Rice od Veiny Galaxy. Rychlý zdroj sacharidů před tréninkem i po něm. Zalij teplou nebo studenou tekutinou, zamíchej a máš hotovo.": "Cream of Rice by Veiny Galaxy. Fast carbs before or after training. Add hot or cold liquid, stir and you're done.", "příchutí": "flavours", "17 porcí": "17 servings", "sacharidů v porci": "carbs per serving", "Teplá": "Hot", "i studená": "or cold", "sacharidy": "carbs", "bílkoviny": "protein", "Černá sušenka": "Black Biscuit", "Oříškový krém": "Nutty Cream", "Vanilka": "Vanilla", "Skořice": "Cinnamon", "Čokoláda": "Chocolate", "Čoko-banán": "Choco-Banana", "Hodnoty jsou na jednu porci 60 g.": "Values per 60 g serving.", "Rýžové kaše": "Cream of Rice", 

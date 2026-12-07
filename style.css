@@ -632,3 +632,15 @@ body.qz-on{overflow:hidden}
     -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to top,transparent 0%,#000 14%),linear-gradient(to bottom,transparent 0%,#000 10%);
     mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to top,transparent 0%,#000 14%),linear-gradient(to bottom,transparent 0%,#000 10%)}
 }
+/* Instagram karta: ruční přepínání */
+.ig-dots{gap:4px;padding:2px 0 12px}
+.ig-dots i{cursor:pointer;position:relative;width:8px;height:8px}
+.ig-dots i::before{content:"";position:absolute;inset:-8px -4px}
+.ig-dots i:hover{background:#8E8E87}
+.ig-dots i.on{width:22px}
+.ig-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#F5F5F0;cursor:pointer;opacity:0;transition:opacity .25s,background .2s,color .2s}
+.ig-prev{left:12px}.ig-next{right:12px}
+.igpost:hover .ig-nav,.ig-nav:focus-visible{opacity:1}
+.ig-nav:hover{background:#FFD400;color:#0A0A0A;border-color:#FFD400}
+@media (hover:none){.ig-nav{opacity:.85;width:36px;height:36px}}
+.igpost:not(.reel) .ig-reel{display:none}
