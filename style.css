@@ -90,3 +90,21 @@ to{transform:scale(1)}}
 *{animation:none !important;transition:none !important}}
 
 .badge{max-width:28vw;height:auto}
+
+.fin{background:#141414;border:1px solid #3A3A36;color:#F5F5F0;font:inherit;font-size:16px;font-weight:500;letter-spacing:0;padding:15px 16px;border-radius:0;outline:none;transition:border-color .2s}
+.fin:focus{border-color:#FFD400}
+.fin::placeholder{color:#77776F}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:block;border:2px solid #3A3A36;padding:11px 14px;font-size:14px;font-weight:700;transition:all .2s}
+.chip input:checked+span{background:#FFD400;border-color:#FFD400;color:#0A0A0A}
+.chip input:focus-visible+span{outline:2px solid #FFD400;outline-offset:2px}
+.mapbox iframe{filter:grayscale(1) invert(.92) contrast(.9)}
+.mbar{display:none}
+@media (max-width:760px){
+.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0A0A0A;border-top:2px solid #FFD400;padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 12px;color:#F5F5F0;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-height:44px}
+.mbar a+a{border-left:1px solid #2A2A2A}
+.mbar .mbar-hl{background:#FFD400;color:#0A0A0A}
+body{padding-bottom:72px}
+}

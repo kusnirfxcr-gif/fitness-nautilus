@@ -363,6 +363,35 @@
 </div>
 </section>
 
+<section id="zacni" style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 130px) 20px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 0; border: 2px solid #FFD400">
+<div style="flex: 1 1 420px; background: #FFD400; color: #0A0A0A; padding: clamp(32px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(-45deg, #0A0A0A 0 14px, #FFD400 14px 28px); animation: stripes 1.6s linear infinite"></div>
+<span style="align-self: flex-start; background: #0A0A0A; color: #FFD400; font-weight: 800; font-size: 13px; letter-spacing: 2px; padding: 8px 14px">ZAČNI JEŠTĚ TENHLE TÝDEN</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 80px); line-height: 1.08; text-transform: uppercase">Ozvi se.<br>Zbytek vyřešíme.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; font-weight: 500; max-width: 440px">Nech nám jméno a telefon. Štěpán se ti ozve, ukáže ti stroje zdarma a poradí, jakou permanentku zvolit.</p>
+<a href="tel:+420777822881" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; color: #0A0A0A; font-weight: 800; font-size: 20px; text-decoration: none; margin-top: 6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>777 822 881</a>
+</div>
+<form id="leadForm" style="flex: 1 1 440px; background: #0A0A0A; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 16px" novalidate>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 1px">JMÉNO<input class="fin" name="jmeno" type="text" autocomplete="name" required placeholder="Jan Novák"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 1px">TELEFON<input class="fin" name="telefon" type="tel" autocomplete="tel" required placeholder="777 123 456"></label>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px">CO TĚ ZAJÍMÁ</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label class="chip"><input type="radio" name="zajem" value="Permanentka FLEX" checked><span>Permanentka FLEX</span></label>
+<label class="chip"><input type="radio" name="zajem" value="Osobní trénink"><span>Osobní trénink</span></label>
+<label class="chip"><input type="radio" name="zajem" value="Instruktáž strojů zdarma"><span>Instruktáž zdarma</span></label>
+<label class="chip"><input type="radio" name="zajem" value="Něco jiného"><span>Něco jiného</span></label>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 1px">ZPRÁVA (NEPOVINNÉ)<textarea class="fin" name="zprava" rows="3" placeholder="Např. chci zhubnout, mám čas ráno…"></textarea></label>
+<p id="formErr" role="alert" style="margin: 0; color: #FF8A80; font-size: 14px; min-height: 20px"></p>
+<button class="btn" type="submit" style="border: 0; cursor: pointer; background: #FFD400; color: #0A0A0A; font: inherit; font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; padding: 19px 28px">Odeslat Štěpánovi</button>
+<p id="formOk" role="status" style="margin: 0; font-size: 14px; color: #B5B5AE"></p>
+</form>
+</div>
+</section>
+
 <section id="trener" style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 130px) 20px 110px">
 <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 0 1 440px; position: relative; height: 520px">
@@ -392,7 +421,15 @@
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #B5B5AE">Na Bělidle 900, 543 01 Vrchlabí<br><a href="tel:+420777822881">777 822 881</a> · <a href="mailto:stepan.domorad@seznam.cz">stepan.domorad@seznam.cz</a></p>
 <p style="margin: 0; font-size: 18px; font-weight: 600">Po–Pá 6:30–21:00 · So–Ne 7:30–21:00</p>
 </div>
-<div style="flex: 1 1 500px; min-height: 340px; background: #161616; border: 1px solid #2A2A2A; padding: 20px; box-sizing: border-box; display: flex; align-items: flex-end; font-size: 13px; color: #8F8F88">[MAPA: Google Maps, tmavý styl]</div>
+<div style="flex: 1 1 500px; display: flex; flex-direction: column; gap: 12px">
+<div class="mapbox" style="position: relative; min-height: 360px; flex: 1; border: 2px solid #FFD400; overflow: hidden; background: #161616">
+<iframe title="Mapa – Fitness Nautilus, Na Bělidle 900, Vrchlabí" src="https://www.google.com/maps?q=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+Vrchlab%C3%AD&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD" target="_blank" rel="noopener" style="flex: 1 1 200px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFD400; color: #0A0A0A; text-decoration: none; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 17px 20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Navigovat – Google Mapy</a>
+<a class="btn" href="https://mapy.cz/zakladni?q=Na%20B%C4%9Blidle%20900%2C%20Vrchlab%C3%AD" target="_blank" rel="noopener" style="flex: 1 1 160px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 2px solid #FFD400; color: #FFD400; text-decoration: none; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 15px 20px">Mapy.cz</a>
+</div>
+</div>
 </div>
 <div aria-hidden="true" style="height: 14px; background: repeating-linear-gradient(-45deg, #FFD400 0 14px, #0A0A0A 14px 28px); animation: stripes 2.4s linear infinite"></div>
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8F8F88">
@@ -400,6 +437,11 @@
 </div>
 </footer>
 </div>
+<nav class="mbar" aria-label="Rychlé akce">
+<a href="tel:+420777822881"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span>Zavolat</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Navigovat</span></a>
+<a href="#cenik" class="mbar-hl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1.5"></circle></svg><span>Ceník</span></a>
+</nav>
 <script src="script.js"></script>
 </body>
 </html>

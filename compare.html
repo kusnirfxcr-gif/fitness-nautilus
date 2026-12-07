@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness Nautilus – starý vs. nový web</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo_yellow.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0A0A0A;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+a{color:#FFD400}
+header{max-width:1400px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+h1{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;text-transform:uppercase}
+h1 span{color:#FFD400}
+.seg{display:flex;border:2px solid #FFD400}
+.seg button{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;letter-spacing:1px;padding:13px 20px;background:transparent;color:#FFD400;min-height:44px}
+.seg button[aria-pressed="true"]{background:#FFD400;color:#0A0A0A}
+.grid{max-width:1400px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.tag{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;letter-spacing:2px;font-size:14px;padding:12px 16px;border:1px solid #2A2A2A}
+.tag.new{background:#FFD400;color:#0A0A0A;border-color:#FFD400}
+.tag a{font-size:13px;letter-spacing:0;font-weight:700}
+.tag.new a{color:#0A0A0A}
+.frame{width:100%;position:relative;overflow:hidden;background:#141414;border:2px solid #2A2A2A}
+.frame.new{border-color:#FFD400;box-shadow:0 0 60px -20px #FFD400}
+.frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.list{max-width:1400px;margin:0 auto;padding:12px 20px 60px}
+.list h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,4vw,48px);text-transform:uppercase;margin:24px 0 16px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.item{border:1px solid #2A2A2A;padding:20px;display:flex;flex-direction:column;gap:6px}
+.item b{font-size:17px}
+.item span{color:#B5B5AE;font-size:15px;line-height:1.5}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Fitness Nautilus <span>před a po</span></h1>
+<div class="seg" role="group" aria-label="Zobrazení">
+<button type="button" id="vMob" aria-pressed="true">MOBIL</button>
+<button type="button" id="vDesk" aria-pressed="false">POČÍTAČ</button>
+</div>
+</header>
+<main class="grid">
+<div class="col">
+<div class="tag">DNES <a href="https://www.fitness-nautilus.cz/" target="_blank" rel="noopener">otevřít ↗</a></div>
+<div class="frame" data-src="https://www.fitness-nautilus.cz/"></div>
+</div>
+<div class="col">
+<div class="tag new">NOVÝ WEB <a href="./" target="_blank" rel="noopener">otevřít ↗</a></div>
+<div class="frame new" data-src="./"></div>
+</div>
+</main>
+<section class="list">
+<h2>Co je nového</h2>
+<div class="items">
+<div class="item"><b>Úvodní animace Hammer Strength</b><span>Hned po otevření je jasné, že jde o profi posilovnu se stroji Hammer Strength.</span></div>
+<div class="item"><b>Otevřeno 7 dní v týdnu</b><span>Velká karta se živým stavem „právě otevřeno“ a zvýrazněným dnešním dnem.</span></div>
+<div class="item"><b>Skutečné fotky fitka</b><span>Velká fotka v úvodu, sekce Stroje a galerie. Žlutočerné barvy přímo podle interiéru.</span></div>
+<div class="item"><b>Kalkulačka FLEX</b><span>Zákazník si posuvníkem spočítá, kolik zaplatí a kolik mu vrátíte, když skončí dřív.</span></div>
+<div class="item"><b>Přehledný ceník</b><span>Všechny ceny na jednom místě, přepínač Klasické / ZTP a senioři 65+.</span></div>
+<div class="item"><b>Veiny Galaxy na baru</b><span>Animovaný 3D karusel nakopávačů, které si lidi koupí přímo ve fitku.</span></div>
+<div class="item"><b>Formulář „Ozvi se“</b><span>Jméno, telefon a zájem (FLEX, osobní trénink, instruktáž) přijdou Štěpánovi.</span></div>
+<div class="item"><b>Mobil na prvním místě</b><span>Spodní lišta Zavolat / Navigovat / Ceník, mapa s navigací jedním klepnutím.</span></div>
+</div>
+</section>
+<script>
+(function(){
+var mode='mob';
+var frames=[].slice.call(document.querySelectorAll('.frame'));
+frames.forEach(function(f){var i=document.createElement('iframe');i.src=f.dataset.src;i.title=f.classList.contains('new')?'Nový web':'Současný web';i.loading='lazy';f.appendChild(i);});
+function layout(){
+var W=mode==='mob'?390:1366,H=mode==='mob'?844:860;
+frames.forEach(function(f){var max=mode==='mob'?Math.min(f.parentNode.clientWidth,420):f.parentNode.clientWidth;var sc=max/W;
+f.style.width=max+'px';f.style.height=Math.round(H*sc)+'px';var i=f.querySelector('iframe');i.style.width=W+'px';i.style.height=H+'px';i.style.transform='scale('+sc+')';});
+document.getElementById('vMob').setAttribute('aria-pressed',mode==='mob');document.getElementById('vDesk').setAttribute('aria-pressed',mode!=='mob');}
+document.getElementById('vMob').onclick=function(){mode='mob';layout();};
+document.getElementById('vDesk').onclick=function(){mode='desk';layout();};
+window.addEventListener('resize',layout);layout();
+})();
+</script>
+</body>
+</html>

@@ -38,3 +38,14 @@ document.getElementById('vgPrev').addEventListener('click',function(){go(A-1);})
 document.getElementById('vgNext').addEventListener('click',function(){go(A+1);});
 render();start();
 })();
+(function(){
+var f=document.getElementById('leadForm');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var d=new FormData(f),j=(d.get('jmeno')||'').trim(),t=(d.get('telefon')||'').trim(),z=d.get('zajem'),m=(d.get('zprava')||'').trim();
+var err=document.getElementById('formErr');
+if(!j||t.replace(/\D/g,'').length<9){err.textContent='Vyplň prosím jméno a telefon (aspoň 9 číslic).';return;}
+err.textContent='';
+var body='Jméno: '+j+'\nTelefon: '+t+'\nZájem: '+z+(m?'\nZpráva: '+m:'')+'\n\n(odesláno z webu fitness-nautilus)';
+location.href='mailto:stepan.domorad@seznam.cz?subject='+encodeURIComponent('Zájem z webu: '+z)+'&body='+encodeURIComponent(body);
+document.getElementById('formOk').textContent='Otevírá se ti e-mail s vyplněnou zprávou – stačí ho odeslat. Nebo rovnou zavolej na 777 822 881.';
+});})();

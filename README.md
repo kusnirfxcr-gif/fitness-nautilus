@@ -11,6 +11,9 @@ Nový web posilovny Fitness Nautilus (Na Bělidle 900, Vrchlabí) v barvách žl
 
 Žádný build ani závislosti. Stačí otevřít `index.html` v prohlížeči.
 
+- `compare.html` – srovnání současného a nového webu vedle sebe (mobil / počítač), na prezentaci
+- Formulář „Ozvi se“ zatím otevře předvyplněný e-mail na stepan.domorad@seznam.cz. Pro odesílání bez e-mailového klienta stačí napojit např. Formspree.
+
 ## Zveřejnění přes GitHub Pages
 
 Settings → Pages → Source: *Deploy from a branch* → branch `main`, složka `/ (root)` → Save.
