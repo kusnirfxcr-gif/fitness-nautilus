@@ -22,5 +22,4 @@ Settings → Pages → Source: *Deploy from a branch* → branch `main`, složka
 
 - fotka Štěpána Domoráda (sekce Trenér)
 - mapa Google Maps (sekce Kontakt)
-- odkaz na Instagram (v kódu zatím `#instagram-doplnit`)
 - označení „oficiální Hammer Strength gym“ používat jen se souhlasem značky / distributora
