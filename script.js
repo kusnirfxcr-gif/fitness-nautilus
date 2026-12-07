@@ -19,7 +19,7 @@ fxM.forEach(function(e,k){e.className=k<m?'u':'r';});
 fxB.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===m);});}
 fxB.forEach(function(b){b.addEventListener('click',function(){fx(+b.dataset.m);});});fx(6);
 var bs=document.getElementById('btnStd'),bd=document.getElementById('btnDisc');
-function setP(disc){document.querySelectorAll('.price').forEach(function(p){p.textContent=(disc?p.dataset.disc:p.dataset.std)+' Kč';});
+function setP(disc){document.querySelectorAll('.price').forEach(function(p){p.textContent=(disc?p.dataset.disc:p.dataset.std)+' Kč';});document.querySelectorAll('.pricem').forEach(function(p){p.textContent=(disc?p.dataset.disc:p.dataset.std)+' Kč / měs.';});
 bs.style.background=disc?'transparent':'#FFD400';bs.style.color=disc?'#FFD400':'#0A0A0A';
 bd.style.background=disc?'#FFD400':'transparent';bd.style.color=disc?'#0A0A0A':'#FFD400';
 bs.setAttribute('aria-pressed',!disc);bd.setAttribute('aria-pressed',disc);}

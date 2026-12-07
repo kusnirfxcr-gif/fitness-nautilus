@@ -2,6 +2,18 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "Přijď si to vyzkoušet. Instruktáž strojů zdarma.": "Come and try it. Free machine intro.",
+    "Jak k nám": "How to get here",
+    "Nejčastější volba": "Most popular",
+    "neomezeně na 30 dní": "unlimited for 30 days",
+    "Chodíš kdykoli, 7 dní v týdnu": "Train any time, 7 days a week",
+    "Všechny stroje i kardio zóna": "All machines and the cardio zone",
+    "Chci měsíční": "I want monthly",
+    "FLEX na rok · vratná": "FLEX for a year · refundable",
+    "· nevyužité měsíce vrátíme": "· unused months refunded",
+    "Další možnosti": "More options",
+    "10 vstupů · platnost 3 měsíce": "10 entries · valid 3 months",
+    "30 vstupů · platnost 1 rok": "30 entries · valid 1 year",
     "OFICIÁLNÍ HAMMER STRENGTH TRAINING CENTER · VRCHLABÍ": "OFFICIAL HAMMER STRENGTH TRAINING CENTER · VRCHLABÍ",
     "Flex": "Flex", "NEW": "NEW", "Ceník": "Prices", "Stroje": "Machines", "Galerie": "Gallery", "Nakopávače": "Pre-workouts", "Trenér": "Coach", "Kontakt": "Contact",
     "PERMANENTKA FLEX · NOVINKA": "FLEX MEMBERSHIP · NEW", "Rok, který můžeš vrátit": "A year you can take back",
@@ -73,7 +85,7 @@
     "Otevírá se ti e-mail s vyplněnou zprávou – stačí ho odeslat. Nebo rovnou zavolej na 777 822 881.": "Your email app is opening with the message ready – just send it. Or call +420 777 822 881."
   };
   var R = [
-    [/^DNES OD (.+)$/, "TODAY FROM $1"], [/^ZÍTRA OD (.+)$/, "TOMORROW FROM $1"], [/^v týdnu (.+)$/, "weekdays $1"],
+    [/^DNES OD (.+)$/, "TODAY FROM $1"], [/^(.+) Kč \/ měs\.$/, "$1 Kč / month"], [/^ZÍTRA OD (.+)$/, "TOMORROW FROM $1"], [/^v týdnu (.+)$/, "weekdays $1"],
     [/^(\d+) × 1 600 Kč$/, "$1 × 1 600 Kč"], [/^celý rok = jen 1 400 Kč měsíčně$/, "full year = just 1 400 Kč a month"],
     [/^12 × 1 600 Kč by bylo 19 200 Kč$/, "12 × 1 600 Kč would be 19 200 Kč"], [/^Zobrazit všechny komentáře \((\d+)\)$/, "View all $1 comments"]
   ];

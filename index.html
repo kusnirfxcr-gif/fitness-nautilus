@@ -16,10 +16,10 @@
 <link rel="icon" href="assets/logo_yellow.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796668010">
+<link rel="stylesheet" href="style.css?v=1796668434">
 </head>
 <body>
-<div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
 <div class="intro" aria-hidden="true" style="position: fixed; inset: 0; z-index: 100; pointer-events: none">
 <div style="position: absolute; inset: 0; background: #FFD400; animation: introOut .8s 2.75s cubic-bezier(.7,0,.2,1) both"></div>
 <div style="position: absolute; inset: 0; background: #0A0A0A; display: flex; align-items: center; justify-content: center; animation: introOut .8s 2.5s cubic-bezier(.7,0,.2,1) both">
@@ -33,8 +33,8 @@
 </div>
 </div>
 
-<div class="newsbar" id="newsBar" hidden><span class="nb-dot"></span><a id="newsLink" href="#flex"><b id="newsTitle"></b> <span id="newsText"></span></a><button type="button" id="newsClose" aria-label="Zavřít oznámení">×</button></div>
 <header class="nB" id="siteHeader">
+<div class="newsbar" id="newsBar" hidden><span class="nb-dot"></span><a id="newsLink" href="#flex"><b id="newsTitle"></b> <span id="newsText"></span></a><button type="button" id="newsClose" aria-label="Zavřít oznámení">×</button></div>
 <div class="in">
 <a class="logo" href="#top"><img src="assets/logo_white.svg" alt="Fitness Nautilus" style="height: 38px; width: auto; display: block"></a>
 <nav class="nav" aria-label="Hlavní menu">
@@ -295,40 +295,30 @@
 <button type="button" id="btnDisc" aria-pressed="false" style="border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 14px 22px; background: transparent; color: #FFD400">ZTP · 65+</button>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 14px">
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">Jednorázový vstup</span>
-<span class="price" data-std="195" data-disc="160" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">195 Kč</span>
+<div class="pgrid">
+<div class="pcard">
+<span class="pk">Jednorázový vstup</span>
+<b class="pv"><span class="price" data-std="195" data-disc="160">195 Kč</span></b>
+<span class="ps">Přijď si to vyzkoušet. Instruktáž strojů zdarma.</span>
+<a class="mbtn ghost" href="#kontakt">Jak k nám</a>
 </div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">10 vstupů · 3 měsíce</span>
-<span class="price" data-std="1 600" data-disc="1 300" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">1 600 Kč</span>
+<div class="pcard hot">
+<span class="pbadge">Nejčastější volba</span>
+<span class="pk">Měsíční permanentka</span>
+<b class="pv"><span class="price" data-std="1 600" data-disc="1 300">1 600 Kč</span></b>
+<span class="ps">neomezeně na 30 dní</span>
+<ul class="pul"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Chodíš kdykoli, 7 dní v týdnu</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Všechny stroje i kardio zóna</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Instruktáž strojů zdarma</li></ul>
+<a class="mbtn" href="#zacni">Chci měsíční</a>
 </div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">30 vstupů · 1 rok</span>
-<span class="price" data-std="4 500" data-disc="3 600" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">4 500 Kč</span>
-</div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">Permanentka 1 měsíc</span>
-<span class="price" data-std="1 600" data-disc="1 300" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">1 600 Kč</span>
-</div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">Permanentka 3 měsíce</span>
-<span class="price" data-std="4 500" data-disc="3 600" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">4 500 Kč</span>
-</div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">Permanentka 6 měsíců</span>
-<span class="price" data-std="8 400" data-disc="6 600" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">8 400 Kč</span>
-</div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">Permanentka 12 měsíců</span>
-<span class="price" data-std="15 600" data-disc="12 000" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">15 600 Kč</span>
-</div>
-<div class="lift" style="background: #141414; color: #F5F5F0; border: 1px solid #2A2A2A; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<span class="muted" style="font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A8A8A1">FLEX 12 měsíců · vratná</span>
-<span class="price" data-std="16 800" data-disc="13 200" style="font-family: Anton, sans-serif; font-size: 38px; line-height: 1">16 800 Kč</span>
+<div class="pcard">
+<span class="pk">FLEX na rok · vratná</span>
+<b class="pv"><span class="price" data-std="16 800" data-disc="13 200">16 800 Kč</span></b>
+<span class="ps"><span class="pricem" data-std="1 400" data-disc="1 100">1 400 Kč / měs.</span> · nevyužité měsíce vrátíme</span>
+<a class="mbtn ghost" href="#flex">Spočítat vrácení</a>
 </div>
 </div>
+<p class="pmore">Další možnosti</p>
+<div class="plist"><div class="prow"><span class="pn">Permanentka 3 měsíce</span><span class="pricem" data-std="1 500" data-disc="1 200">1 500 Kč / měs.</span><b><span class="price" data-std="4 500" data-disc="3 600">4 500 Kč</span></b></div><div class="prow"><span class="pn">Permanentka 6 měsíců</span><span class="pricem" data-std="1 400" data-disc="1 100">1 400 Kč / měs.</span><b><span class="price" data-std="8 400" data-disc="6 600">8 400 Kč</span></b></div><div class="prow"><span class="pn">Permanentka 12 měsíců</span><span class="pricem" data-std="1 300" data-disc="1 000">1 300 Kč / měs.</span><b><span class="price" data-std="15 600" data-disc="12 000">15 600 Kč</span></b></div><div class="prow"><span class="pn">10 vstupů · platnost 3 měsíce</span><span></span><b><span class="price" data-std="1 600" data-disc="1 300">1 600 Kč</span></b></div><div class="prow"><span class="pn">30 vstupů · platnost 1 rok</span><span></span><b><span class="price" data-std="4 500" data-disc="3 600">4 500 Kč</span></b></div></div>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; border: 1px solid #2A2A2A; padding: 18px 24px">
 <img loading="lazy" decoding="async" src="assets/multisport.png" alt="MultiSport" style="height: 30px; width: auto">
 <span style="font-size: 15px; color: #B5B5AE">Bereme karty MultiSport. Platit můžeš i hotově nebo kartou.</span>
@@ -510,7 +500,7 @@
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Navigovat</span></a>
 <a href="#cenik" class="mbar-hl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1.5"></circle></svg><span>Ceník</span></a>
 </nav>
-<script src="i18n.js?v=1796668010"></script>
-<script src="script.js?v=1796668010"></script>
+<script src="i18n.js?v=1796668434"></script>
+<script src="script.js?v=1796668434"></script>
 </body>
 </html>
