@@ -509,3 +509,4 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .c-grp:first-child .prow b{grid-row:1/4;grid-column:2}
   .c-pay{flex-direction:column;align-items:flex-start;gap:10px}
 }
+.nointro .intro{display:none !important}

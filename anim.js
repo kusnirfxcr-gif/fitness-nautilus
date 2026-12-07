@@ -19,7 +19,8 @@
   if (badge) g.set(badge, { opacity: 0, scale: .6, rotation: -30 });
 
   var tl = g.timeline({ defaults: { ease: "power3.out" } });
-  if (intro && !reduce) {
+  var skip = document.documentElement.classList.contains("nointro");
+  if (intro && !reduce && !skip) {
     var yellow = intro.children[0], black = intro.children[1], flash = black.children[0], grp = black.children[1];
     var hs = grp.children[0], line = grp.children[1], naut = grp.children[2], txt = grp.children[3];
     g.set([hs, line, naut, txt, flash], { clearProps: "animation" });
@@ -39,7 +40,8 @@
       .to(yellow, { yPercent: -100, duration: .75, ease: "power4.inOut" }, "-=0.6")
       .set(intro, { display: "none" });
   } else if (intro) { intro.style.display = "none"; }
-  tl.to(heroImg, { opacity: window.innerWidth > 1100 ? .95 : (window.innerWidth > 760 ? .42 : .5), scale: 1, duration: 1.6, ease: "power2.out" }, intro && !reduce ? "-=0.5" : 0)
+  var played = intro && !reduce && !skip;
+  tl.to(heroImg, { opacity: window.innerWidth > 1100 ? .95 : (window.innerWidth > 760 ? .42 : .5), scale: 1, duration: 1.6, ease: "power2.out" }, played ? "-=0.5" : 0)
     .to(lines, { yPercent: 0, opacity: 1, duration: .9, stagger: .12, ease: "power4.out" }, "<0.1")
     .to(heroBits, { y: 0, opacity: 1, duration: .7, stagger: .08 }, "<0.25")
     .to(tiles, { y: 0, opacity: 1, duration: .6, stagger: .07 }, "<0.3")
