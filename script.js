@@ -74,11 +74,11 @@ document.querySelectorAll('.cnt').forEach(function(e){cio.observe(e);});
 (function(){
 var P=[
 {img:'assets/ig-post.jpg',url:'https://www.instagram.com/reel/Dgk39H2owvI/',l:40,c:0,r:'',s:'',cap:'Hammer Strength Ground Base Combo Decline. Ojedinělý stroj a spousta možností cvičení…',type:'REEL · INSTAGRAM',alt:'Trenér ve Fitness Nautilus ukazuje stroj Hammer Strength Ground Base Combo Decline'},
-{img:'assets/ig/DgZSVA7Kxhl.jpg',url:'https://www.instagram.com/p/DgZSVA7Kxhl/',l:53,c:6,r:'',s:'',cap:'Tohle je kdo? Jedna z nejlepších proměn, která tady za poslední roky byla…',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Proměna členky Fitness Nautilus'},
-{img:'assets/ig/DfwNix3KPAz.jpg',url:'https://www.instagram.com/reel/DfwNix3KPAz/',l:67,c:0,r:'',s:'',cap:'🔥 HAMMER STRENGTH GROUND BASE JAMMER 🔥 Jeden z nejlepších strojů pro dynamiku, výbušnost a sílu ramen…',type:'REEL · INSTAGRAM',alt:'Cvičení na stroji Hammer Strength Ground Base Jammer'},
-{img:'assets/ig/DgSVw6TI8BY.jpg',url:'https://www.instagram.com/p/DgSVw6TI8BY/',l:61,c:4,r:'',s:'',cap:'📸 Za super fotku děkujeme: @vi_raaa___',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Fotka ve Fitness Nautilus pod neonem Hammer Strength'},
-{img:'assets/ig/Df6ZhQuq9bv.jpg',url:'https://www.instagram.com/p/Df6ZhQuq9bv/',l:88,c:0,r:'',s:'',cap:'Dnes je VELKÝ den. Než usednete k obrazovce, zajděte si protáhnout svaly. #grandtheftgains',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Grafika Fitness Nautilus ve stylu GTA'},
-{img:'assets/ig/DgFlAjpCvEX.jpg',url:'https://www.instagram.com/p/DgFlAjpCvEX/',l:50,c:0,r:'',s:'',cap:'⚡ NOVINKA VE FITNESS NAUTILUS! Nová 100W nabíjecí stanice, nabiješ i notebook během tréninku 🔋💪',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Nová nabíjecí stanice ve Fitness Nautilus'}
+{img:'assets/ig/DgZSVA7Kxhl.jpg?v=2',url:'https://www.instagram.com/p/DgZSVA7Kxhl/',l:53,c:6,r:'',s:'',cap:'Tohle je kdo? Jedna z nejlepších proměn, která tady za poslední roky byla…',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Proměna členky Fitness Nautilus'},
+{img:'assets/ig/DfwNix3KPAz.jpg?v=2',url:'https://www.instagram.com/reel/DfwNix3KPAz/',l:67,c:0,r:'',s:'',cap:'🔥 HAMMER STRENGTH GROUND BASE JAMMER 🔥 Jeden z nejlepších strojů pro dynamiku, výbušnost a sílu ramen…',type:'REEL · INSTAGRAM',alt:'Cvičení na stroji Hammer Strength Ground Base Jammer'},
+{img:'assets/ig/DgSVw6TI8BY.jpg?v=2',url:'https://www.instagram.com/p/DgSVw6TI8BY/',l:61,c:4,r:'',s:'',cap:'📸 Za super fotku děkujeme: @vi_raaa___',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Fotka ve Fitness Nautilus pod neonem Hammer Strength'},
+{img:'assets/ig/Df6ZhQuq9bv.jpg?v=2',url:'https://www.instagram.com/p/Df6ZhQuq9bv/',l:88,c:0,r:'',s:'',cap:'Dnes je VELKÝ den. Než usednete k obrazovce, zajděte si protáhnout svaly. #grandtheftgains',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Grafika Fitness Nautilus ve stylu GTA'},
+{img:'assets/ig/DgFlAjpCvEX.jpg?v=2',url:'https://www.instagram.com/p/DgFlAjpCvEX/',l:50,c:0,r:'',s:'',cap:'⚡ NOVINKA VE FITNESS NAUTILUS! Nová 100W nabíjecí stanice, nabiješ i notebook během tréninku 🔋💪',type:'PŘÍSPĚVEK · INSTAGRAM',alt:'Nová nabíjecí stanice ve Fitness Nautilus'}
 ];
 var card=document.getElementById('igPost');if(!card||P.length<2)return;
 var img=document.getElementById('igImg'),dots=card.querySelector('.ig-dots'),i=0,T,hover=false;
