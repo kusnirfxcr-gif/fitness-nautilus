@@ -64,3 +64,9 @@ var cio=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isInt
 function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(end-from)*e)+rest;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
 document.querySelectorAll('.cnt').forEach(function(e){cio.observe(e);});
 })();
+(function(){
+var root=document.documentElement,bs=document.querySelectorAll('.tswitch button'),m={glass:'1',neon:'2',bento:'3'};
+function mark(){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===root.getAttribute('data-theme'));});}
+bs.forEach(function(b){b.addEventListener('click',function(){root.setAttribute('data-theme',b.dataset.t);mark();var u=new URL(location.href);u.searchParams.set('styl',m[b.dataset.t]);history.replaceState(null,'',u);});});
+mark();
+})();

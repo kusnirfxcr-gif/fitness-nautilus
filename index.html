@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-theme="glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,8 @@
 <link rel="icon" href="assets/logo_yellow.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<script>(function(){var m={"1":"glass","2":"neon","3":"bento"},p=new URLSearchParams(location.search).get("styl");if(m[p])document.documentElement.setAttribute("data-theme",m[p]);})();</script>
+<link rel="stylesheet" href="style.css?v=1796663747">
 </head>
 <body>
 <div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
@@ -52,9 +53,7 @@
 </header>
 
 <section id="top" class="hero">
-<div class="hs-wrap" aria-hidden="true"><img class="hs-slide" src="assets/foto-neon.jpg" alt="" style="animation-delay: 0s; object-position: 72% 50%"><img class="hs-slide" src="assets/foto-overview.jpg" alt="" style="animation-delay: 6s; object-position: 50% 50%"><img class="hs-slide" src="assets/foto-bench.jpg" alt="" style="animation-delay: 12s; object-position: 50% 50%"><img class="hs-slide" src="assets/foto-platform.jpg" alt="" style="animation-delay: 18s; object-position: 50% 50%"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 42%, rgba(10,10,10,0.25) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(0deg, #0A0A0A 10%, rgba(10,10,10,0))"></div>
+<div class="hs-wrap" aria-hidden="true"><img class="hero-img" src="assets/foto-neon.jpg" alt=""></div>
 <svg class="badge hero-badge" role="img" aria-label="Official Hammer Strength Training Center" width="170" height="170" viewBox="0 0 200 200">
 <defs><path id="arcTop" d="M32 100 a68 68 0 0 1 136 0"></path><path id="arcBot" d="M24 100 a76 76 0 0 0 152 0"></path></defs>
 <circle cx="100" cy="100" r="98" fill="#FFD400"></circle>
@@ -436,11 +435,17 @@
 </div>
 </footer>
 </div>
+<div class="tswitch" role="group" aria-label="Návrh vzhledu">
+<span>NÁVRH</span>
+<button type="button" data-t="glass" aria-label="Návrh 1 – Glass">1<i> · Glass</i></button>
+<button type="button" data-t="neon" aria-label="Návrh 2 – Neon">2<i> · Neon</i></button>
+<button type="button" data-t="bento" aria-label="Návrh 3 – Bento">3<i> · Bento</i></button>
+</div>
 <nav class="mbar" aria-label="Rychlé akce">
 <a href="tel:+420777822881"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span>Zavolat</span></a>
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Navigovat</span></a>
 <a href="#cenik" class="mbar-hl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1.5"></circle></svg><span>Ceník</span></a>
 </nav>
-<script src="script.js"></script>
+<script src="script.js?v=1796663747"></script>
 </body>
 </html>
