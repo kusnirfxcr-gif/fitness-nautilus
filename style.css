@@ -626,3 +626,9 @@ body.qz-on{overflow:hidden}
 #stroje [style*="grid-template-columns: repeat(3"]{overflow:visible !important;background:transparent !important;border:0 !important;gap:10px !important;padding-top:8px}
 [data-theme="neon"] #stroje [style*="grid-template-columns: repeat(3"]>div{border-radius:var(--r-md);border:1px solid rgba(255,212,0,.25) !important;overflow:hidden}
 [data-theme="neon"] #stroje [style*="grid-template-columns: repeat(3"]>div:hover{transform:translateY(-6px);background:#FFFFFF !important;border-color:#FFD400 !important;box-shadow:0 0 0 1px #FFD400,0 18px 40px -14px rgba(255,212,0,.75) !important}
+/* úvodní fotka ještě výš: končí nad dlaždicemi, aby byl celý nápis PLATE-LOADED vidět */
+@media (min-width:1101px){
+  .hero-img{top:-2%;height:calc(100% - 118px);object-position:60% 100%;
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to top,transparent 0%,#000 14%),linear-gradient(to bottom,transparent 0%,#000 10%);
+    mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to top,transparent 0%,#000 14%),linear-gradient(to bottom,transparent 0%,#000 10%)}
+}
