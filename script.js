@@ -90,14 +90,16 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 T=setInterval(function(){if(!hover&&!document.hidden)show((i+1)%P.length);},6000);
 })();
 (function(){
-var nav=document.getElementById('vgNav'),mega=document.getElementById('megaVG'),hdr=document.getElementById('siteHeader');if(!nav||!mega)return;
-var t;function open(o){clearTimeout(t);mega.classList.toggle('on',o);nav.setAttribute('aria-expanded',o);}
-nav.addEventListener('mouseenter',function(){open(true);});nav.addEventListener('focus',function(){open(true);});
-mega.addEventListener('mouseenter',function(){clearTimeout(t);});
-hdr.addEventListener('mouseleave',function(){t=setTimeout(function(){open(false);},180);});
-document.querySelectorAll('.nB .nav a:not(.vg)').forEach(function(a){a.addEventListener('mouseenter',function(){open(false);});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
-mega.querySelectorAll('[data-vg]').forEach(function(a){a.addEventListener('click',function(){open(false);if(window.vgGo)setTimeout(function(){window.vgGo(+a.dataset.vg);},300);});});
+var hdr=document.getElementById('siteHeader');if(!hdr)return;
+var trig=[].slice.call(hdr.querySelectorAll('[data-mega]')),cur=null,t;
+function close(){if(cur){cur.p.classList.remove('on');cur.a.setAttribute('aria-expanded','false');cur=null;}}
+function open(a){clearTimeout(t);var p=document.getElementById(a.dataset.mega);if(!p)return;if(cur&&cur.p===p)return;close();p.classList.add('on');a.setAttribute('aria-expanded','true');cur={a:a,p:p};}
+trig.forEach(function(a){a.addEventListener('mouseenter',function(){t=setTimeout(function(){open(a);},90);});a.addEventListener('mouseleave',function(){clearTimeout(t);});a.addEventListener('focus',function(){open(a);});});
+hdr.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(close,200);});
+hdr.addEventListener('mouseenter',function(){clearTimeout(t);});
+hdr.querySelectorAll('.mega a').forEach(function(a){a.addEventListener('click',function(){close();});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.querySelectorAll('#megaVG [data-vg]').forEach(function(a){a.addEventListener('click',function(){if(window.vgGo)setTimeout(function(){window.vgGo(+a.dataset.vg);},300);});});
 // aktivní sekce v menu
 var links=[].slice.call(document.querySelectorAll('.nB .nav a[href^="#"]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+x.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});

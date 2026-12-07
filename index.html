@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/logo_yellow.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796665844">
+<link rel="stylesheet" href="style.css?v=1796666210">
 </head>
 <body>
 <div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
@@ -33,18 +33,49 @@
 <div class="in">
 <a class="logo" href="#top"><img src="assets/logo_white.png" alt="Fitness Nautilus" style="height: 38px; width: auto; display: block"></a>
 <nav class="nav" aria-label="Hlavní menu">
-<a href="#flex">Flex<sup>NEW</sup></a>
-<a href="#cenik">Ceník</a>
-<a href="#stroje">Stroje<sup>7</sup></a>
-<a href="#galerie">Galerie</a>
-<a class="vg" href="#veiny" id="vgNav" aria-haspopup="true" aria-expanded="false" aria-controls="megaVG">Nakopávače<sup>5</sup></a>
-<a href="#trener">Trenér</a>
-<a href="#kontakt">Kontakt</a>
+<a href="#flex" data-mega="megaFlex" aria-haspopup="true" aria-expanded="false">Flex<sup>NEW</sup></a>
+<a href="#cenik" data-mega="megaCenik" aria-haspopup="true" aria-expanded="false">Ceník</a>
+<a href="#stroje" data-mega="megaStroje" aria-haspopup="true" aria-expanded="false">Stroje<sup>7</sup></a>
+<a href="#galerie" data-mega="megaGal" aria-haspopup="true" aria-expanded="false">Galerie</a>
+<a class="vg" href="#veiny" id="vgNav" data-mega="megaVG" aria-haspopup="true" aria-expanded="false">Nakopávače<sup>5</sup></a>
+<a href="#trener" data-mega="megaTren" aria-haspopup="true" aria-expanded="false">Trenér</a>
+<a href="#kontakt" data-mega="megaKont" aria-haspopup="true" aria-expanded="false">Kontakt</a>
 </nav>
-<div class="soc">
+<div class="hsoc">
 <a class="sico" href="https://www.facebook.com/pages/Fitness-Nautilus/194213307277706" target="_blank" rel="noopener" aria-label="Facebook Fitness Nautilus"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877F2"></circle><path fill="#FFFFFF" d="M26.6 48V30.9h5.7l.9-6.7h-6.6v-4.3c0-1.9.5-3.3 3.3-3.3h3.5v-6a47 47 0 0 0-5.1-.3c-5.1 0-8.6 3.1-8.6 8.8v4.9h-5.7v6.7h5.7V48z"></path></svg></a>
 <a class="sico" href="https://www.instagram.com/fitnessnautilusvrchlabi/" target="_blank" rel="noopener" aria-label="Instagram Fitness Nautilus"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="igg1" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FDF497"></stop><stop offset="0.1" stop-color="#FDF497"></stop><stop offset="0.5" stop-color="#FD5949"></stop><stop offset="0.68" stop-color="#D6249F"></stop><stop offset="1" stop-color="#285AEB"></stop></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg1)"></rect><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3.2"></rect><circle cx="24" cy="24" r="6.3" fill="none" stroke="#FFFFFF" stroke-width="3.2"></circle><circle cx="32.2" cy="15.8" r="2" fill="#FFFFFF"></circle></svg></a>
 </div>
+</div>
+
+<div class="mega" id="megaFlex">
+<div class="dd-txt"><small>PERMANENTKA FLEX · NOVINKA</small><b>Rok, který můžeš vrátit</b><p>Zaplatíš 16 800 Kč na celý rok. Když skončíš dřív, nevyužité měsíce ti vrátíme.</p></div>
+<div class="steps"><div><i>1</i><b>Zaplatíš rok</b><span>16 800 Kč najednou</span></div><div><i>2</i><b>Chodíš kdykoli</b><span>7 dní v týdnu</span></div><div><i>3</i><b>Skončíš dřív?</b><span>zbytek vrátíme</span></div></div>
+<div class="side"><span class="big">1 400 Kč</span><span class="muted">měsíčně při celém roce</span><a class="mbtn" href="#flex">Spočítat vrácení</a></div>
+</div>
+<div class="mega" id="megaCenik">
+<div class="dd-txt"><small>CENÍK</small><b>Bez závazků i na rok</b><p>Jednorázově, na vstupy nebo na čas. ZTP a senioři 65+ mají výrazně levněji.</p></div>
+<div class="ptiles"><a href="#cenik"><small>Jednorázový vstup</small><b>195 Kč</b></a><a href="#cenik"><small>10 vstupů</small><b>1 600 Kč</b></a><a href="#cenik"><small>Měsíční permanentka</small><b>1 600 Kč</b></a><a href="#flex" class="hl"><small>FLEX na rok</small><b>16 800 Kč</b></a></div>
+<div class="side"><img src="assets/multisport.png" alt="MultiSport" style="height: 28px; width: auto; align-self: flex-start"><span class="muted">Bereme MultiSport, hotovost i kartu.</span><a class="mbtn" href="#cenik">Celý ceník</a></div>
+</div>
+<div class="mega" id="megaStroje">
+<div class="dd-txt"><small>VYBAVENÍ · 7 ZNAČEK</small><b>Stroje, na kterých trénují profíci</b><p>Hammer Strength, Life Fitness, Nautilus, Grünsport, Trofit a kardio Matrix a Star Trac.</p></div>
+<div class="fan"><a class="fcard" href="#stroje" style="--i:-2.0;--d:2;--acc:#FFD400;z-index:1"><img src="assets/foto-platform.jpg" alt="" loading="lazy"><span>Platforma HS</span></a><a class="fcard" href="#stroje" style="--i:-1.0;--d:0.5;--acc:#FFD400;z-index:3"><img src="assets/foto-life.jpg" alt="" loading="lazy"><span>Life Fitness</span></a><a class="fcard" href="#hammer" style="--i:0.0;--d:0;--acc:#FFD400;z-index:5"><img src="assets/foto-neon.jpg" alt="" loading="lazy"><span>Plate-loaded</span></a><a class="fcard" href="#stroje" style="--i:1.0;--d:0.5;--acc:#FFD400;z-index:3"><img src="assets/foto-nitro.jpg" alt="" loading="lazy"><span>Nautilus Nitro</span></a><a class="fcard" href="#stroje" style="--i:2.0;--d:2;--acc:#FFD400;z-index:1"><img src="assets/foto-cardio.jpg" alt="" loading="lazy"><span>Kardio</span></a></div>
+<div class="list nolist"><a href="#stroje">Hammer Strength</a><a href="#stroje">Life Fitness</a><a href="#stroje">Nautilus</a><a href="#stroje">Grünsport · Trofit</a><a href="#stroje">Matrix · Star Trac</a></div>
+</div>
+<div class="mega" id="megaGal">
+<div class="dd-txt"><small>GALERIE</small><b>Takhle to u nás vypadá</b><p>Žluté železo, neon Hammer Strength, bar s doplňky. Další fotky a videa na Instagramu.</p></div>
+<div class="fan"><a class="fcard" href="#galerie" style="--i:-2.0;--d:2;--acc:#FFD400;z-index:1"><img src="assets/foto-bench.jpg" alt="" loading="lazy"><span>Lavice</span></a><a class="fcard" href="#galerie" style="--i:-1.0;--d:0.5;--acc:#FFD400;z-index:3"><img src="assets/foto-bar.jpg" alt="" loading="lazy"><span>Bar s doplňky</span></a><a class="fcard" href="#galerie" style="--i:0.0;--d:0;--acc:#FFD400;z-index:5"><img src="assets/foto-overview.jpg" alt="" loading="lazy"><span>Celé fitko</span></a><a class="fcard" href="#galerie" style="--i:1.0;--d:0.5;--acc:#FFD400;z-index:3"><img src="assets/foto-rack.jpg" alt="" loading="lazy"><span>Klec</span></a><a class="fcard" href="#hammer" style="--i:2.0;--d:2;--acc:#FFD400;z-index:1"><img src="assets/foto-neon.jpg" alt="" loading="lazy"><span>Neon</span></a></div>
+<div class="side"><a class="mbtn" href="#galerie">Otevřít galerii</a><a class="mbtn ghost" href="https://www.instagram.com/fitnessnautilusvrchlabi/">Instagram</a></div>
+</div>
+<div class="mega" id="megaTren">
+<div class="tcard"><img src="assets/stepan.jpg" alt="Štěpán Domorád"></div>
+<div class="dd-txt"><small>MAJITEL · TRENÉR</small><b>Štěpán Domorád</b><p>Trenérská škola Petra Stacha s vyznamenáním, přes 15 let v silovém tréninku, závodník Men's Classic Bodybuilding.</p></div>
+<div class="side"><span class="chipl">Instruktáž strojů zdarma</span><span class="chipl">Osobní trénink a plán</span><a class="mbtn" href="#zacni">Domluvit trénink</a></div>
+</div>
+<div class="mega" id="megaKont">
+<div class="dd-txt"><small>KONTAKT</small><b>Na Bělidle 900, Vrchlabí</b><p>Parkování přímo u dveří. Po–Pá 6:30–21:00, So–Ne 7:30–21:00.</p></div>
+<div class="kbig"><a href="tel:+420777822881"><small>Zavolej</small><b>777 822 881</b></a><a href="mailto:stepan.domorad@seznam.cz"><small>Napiš</small><b>stepan.domorad@seznam.cz</b></a></div>
+<div class="side"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD">Navigovat</a><a class="mbtn ghost" href="#kontakt">Mapa a formulář</a></div>
 </div>
 <div class="mega" id="megaVG">
 <div class="dd-txt"><small>VEINY GALAXY</small><b>Vyber si svou galaxii</b><p>Předtréninkovky na baru ve fitku. Ukaž na kartu a vytáhni si ji.</p></div>
@@ -464,6 +495,6 @@
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Navigovat</span></a>
 <a href="#cenik" class="mbar-hl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><circle cx="7" cy="7" r="1.5"></circle></svg><span>Ceník</span></a>
 </nav>
-<script src="script.js?v=1796665815"></script>
+<script src="script.js?v=1796666185"></script>
 </body>
 </html>

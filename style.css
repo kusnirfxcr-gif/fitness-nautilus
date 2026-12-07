@@ -302,8 +302,8 @@ h2{line-height:1.12 !important}
 .nB nav a.vg{color:#0A0A0A !important;background:#FFD400;border-radius:999px;padding:8px 16px;margin:0 6px;box-shadow:0 0 22px -4px rgba(255,212,0,.9)}
 .nB nav a.vg::after{display:none}
 .nB nav a.vg sup{color:#0A0A0A}
-.nB .soc{display:flex;gap:8px;align-items:center}
-.nB .soc svg{width:34px;height:34px;display:block}
+.nB .hsoc{display:flex;gap:8px;align-items:center}
+.nB .hsoc svg{width:34px;height:34px;display:block}
 .nB .mega{position:absolute;left:0;right:0;top:100%;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .3s,transform .3s;background:rgba(10,10,10,.95);border-bottom:1px solid rgba(255,212,0,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .nB .mega{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:20px;align-items:center;padding:24px max(40px,calc((100vw - 1320px)/2)) 30px}
 .nB .mega.on{opacity:1;pointer-events:auto;transform:none}
@@ -324,7 +324,40 @@ h2{line-height:1.12 !important}
 .mega.on .fan:hover .fcard{transform:translateX(calc(var(--i) * var(--s2))) rotate(calc(var(--i) * 12deg)) translateY(calc(var(--d) * 22px));transition-delay:0s}
 .mega.on .fan .fcard:hover{transform:translateX(calc(var(--i) * var(--s2))) rotate(0deg) translateY(-46px) scale(1.12);z-index:20 !important;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 20px 60px -10px var(--acc)}
 @media (max-width:1180px){.nB nav a{font-size:18px;padding:8px 9px}.nB .mega{grid-template-columns:1fr 1.6fr}.nB .list{display:none}}
-@media (max-width:980px){.nB nav,.nB .mega{display:none}.nB .soc{margin-left:auto}}
+@media (max-width:980px){.nB nav,.nB .mega{display:none !important}.nB .hsoc{margin-left:auto}}
 .nB .mega{background:rgba(9,9,9,.985);padding-bottom:64px}
 .nB .fan{height:310px}
 .nB .fcard{bottom:34px}
+
+/* ===== mega panely pro všechny položky ===== */
+.nB .mega .side{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.nB .mega .big{font-family:Anton,sans-serif;font-size:48px;line-height:1;color:#FFD400;text-shadow:0 0 22px rgba(255,212,0,.5)}
+.nB .mega .muted{color:#B5B5AE;font-size:14px}
+.mbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#FFD400;color:#0A0A0A !important;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 20px -4px rgba(255,212,0,.8);transition:transform .2s}
+.mbtn:hover{transform:translateY(-2px)}
+.mbtn.ghost{background:transparent;color:#FFD400 !important;border:1px solid #FFD400;box-shadow:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps>div{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:#121212;border:1px solid rgba(255,212,0,.25)}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#FFD400;color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-weight:800}
+.steps b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.15}
+.steps span{font-size:13px;color:#B5B5AE}
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ptiles a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:#121212;border:1px solid rgba(255,255,255,.08);color:#F5F5F0;text-decoration:none;transition:border-color .2s,transform .2s}
+.ptiles a:hover{border-color:#FFD400;transform:translateY(-3px);color:#F5F5F0}
+.ptiles a.hl{border-color:rgba(255,212,0,.6);background:rgba(255,212,0,.08)}
+.ptiles small{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B5B5AE}
+.ptiles b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.ptiles a.hl b{color:#FFD400}
+.nB .list.nolist a{justify-content:flex-start}
+.tcard{justify-self:center;width:230px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:2px solid #FFD400;transform:rotate(-4deg);box-shadow:0 0 40px -10px rgba(255,212,0,.8);transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
+.mega.on .tcard{transform:rotate(-2deg) translateY(-4px)}
+.tcard img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.chipl{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,212,0,.4);font-size:13px;font-weight:700}
+.kbig{display:flex;flex-direction:column;gap:10px}
+.kbig a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:18px;background:#121212;border:1px solid rgba(255,255,255,.08);color:#F5F5F0;text-decoration:none;transition:border-color .2s}
+.kbig a:hover{border-color:#FFD400;color:#F5F5F0}
+.kbig small{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#FFD400}
+.kbig b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;word-break:break-all}
+.nB nav a[aria-expanded="true"]:not(.vg){color:#FFD400}
+.nB nav a[aria-expanded="true"]:not(.vg)::after{transform:scaleX(1)}
+.nB .hsoc:hover,.nB .hsoc a:hover{background:none !important}
