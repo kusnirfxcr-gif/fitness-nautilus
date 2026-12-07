@@ -1,0 +1,23 @@
+# Fitness Nautilus Vrchlabí – web
+
+Nový web posilovny Fitness Nautilus (Na Bělidle 900, Vrchlabí) v barvách žlutá a černá.
+
+## Obsah
+
+- `index.html` – celá stránka (úvodní animace s logem Hammer Strength, otevírací doba 7 dní v týdnu, FLEX kalkulačka, ceník, stroje, galerie, trenér, kontakt)
+- `style.css` – animace a responzivní pravidla
+- `script.js` – stav „právě otevřeno“, zvýraznění dnešního dne, FLEX kalkulačka, přepínač cen Klasické / ZTP · 65+
+- `assets/` – fotky posilovny, logo Fitness Nautilus, loga značek strojů
+
+Žádný build ani závislosti. Stačí otevřít `index.html` v prohlížeči.
+
+## Zveřejnění přes GitHub Pages
+
+Settings → Pages → Source: *Deploy from a branch* → branch `main`, složka `/ (root)` → Save.
+
+## Zbývá doplnit
+
+- fotka Štěpána Domoráda (sekce Trenér)
+- mapa Google Maps (sekce Kontakt)
+- odkaz na Facebook v patičce
+- označení „oficiální Hammer Strength gym“ používat jen se souhlasem značky / distributora
