@@ -24,7 +24,7 @@ bs.style.background=disc?'transparent':'#FFD400';bs.style.color=disc?'#FFD400':'
 bd.style.background=disc?'#FFD400':'transparent';bd.style.color=disc?'#0A0A0A':'#FFD400';
 bs.setAttribute('aria-pressed',!disc);bd.setAttribute('aria-pressed',disc);}
 bs.addEventListener('click',function(){setP(false);});bd.addEventListener('click',function(){setP(true);});
-var VG=[['#FFC53D'],['#4DA3FF'],['#FF2E3B'],['#FF3FA4'],['#FF6FD0']],A=0,T;
+var VG=[['#FF5A1F'],['#4DA3FF'],['#FF2E3B'],['#FF3FA4'],['#FF6FD0']],A=0,T;
 function off(i){var o=(i-A+5)%5;return o>2?o-5:o;}
 function cardDyn(o){var ao=Math.abs(o);var tf=ao===0?'translate(-50%, -50%) translateZ(0) rotateY(0deg) scale(1)':'translate(calc(-50% + '+(o*(ao===1?58:92))+'%), -50%) translateZ('+(-180*ao)+'px) rotateY('+(-o*(ao===1?32:45))+'deg) scale('+(ao===1?0.74:0.52)+')';return 'transform: '+tf+'; opacity: '+[1,0.8,0.3][ao]+'; z-index: '+(5-ao)+'; filter: '+['none','brightness(.55)','brightness(.35) blur(1px)'][ao]+';';}
 function q(c){return document.querySelectorAll(c);}

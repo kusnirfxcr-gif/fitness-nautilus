@@ -68,7 +68,7 @@
     "LAVICE A JEDNORUČKY": "BENCHES & DUMBBELLS", "BAR S DOPLŇKY": "SUPPLEMENT BAR", "KLEC A PLATFORMA": "RACK & PLATFORM",
     "NAKOPÁVAČE NA BARU · K DOSTÁNÍ VE FITKU": "PRE-WORKOUTS AT THE BAR · AVAILABLE IN THE GYM",
     "Předtréninkovky, po kterých vylítneš z orbity. Vyber si svou galaxii a kup ji rovnou na baru.": "Pre-workouts that launch you out of orbit. Pick your galaxy and buy it right at the bar.",
-    "550 g · cca 25 dávek": "550 g · approx. 25 servings", "Pre-workout · 480 g · cca 30 dávek": "Pre-workout · 480 g · approx. 30 servings", "Kup na baru ve fitku": "Buy it at the gym bar",
+    "545 g · 30 dávek · 300 mg kofeinu": "545 g · 30 servings · 300 mg caffeine", "Pre-workout · 480 g · cca 30 dávek": "Pre-workout · 480 g · approx. 30 servings", "Kup na baru ve fitku": "Buy it at the gym bar",
     "ZAČNI JEŠTĚ TENHLE TÝDEN": "START THIS WEEK", "Ozvi se.": "Get in touch.", "Zbytek vyřešíme.": "We'll handle the rest.",
     "Nech nám jméno a telefon. Štěpán se ti ozve, ukáže ti stroje zdarma a poradí, jakou permanentku zvolit.": "Leave your name and phone. Štěpán will call you back, show you the machines for free and help you pick a membership.",
     "Nech číslo, Štěpán se ti ozve.": "Leave your number, Štěpán will call back.",
