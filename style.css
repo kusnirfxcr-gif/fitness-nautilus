@@ -219,3 +219,7 @@ section[aria-label="Fitness Nautilus v číslech"]>div>div,.lift,.hb,.item,figur
 
 h2{line-height:1.12 !important}
 #flex span[style*="background: #0A0A0A"],#zacni span[style*="background: #0A0A0A"]{border-radius:999px;padding:8px 16px !important}
+[data-theme="neon"] .hb:hover{color:#F5F5F0 !important;background:#111108 !important;border-color:#FFD400 !important;box-shadow:0 0 0 1px #FFD400,0 0 36px -4px rgba(255,212,0,.75),inset 0 0 36px -14px rgba(255,212,0,.6) !important}
+[data-theme="neon"] .hb:hover .hb-k{color:#FFD400 !important}
+[data-theme="neon"] .hb:hover .hb-s{color:#D9D9D2 !important}
+[data-theme="neon"] .hb:hover .hb-v{color:#FFFFFF;text-shadow:0 0 18px rgba(255,212,0,.55)}
