@@ -109,7 +109,7 @@
   function apply(l) {
     lang = l; busy = true; document.documentElement.lang = l === "en" ? "en" : "cs"; walk(document.body, l === "en");
     document.querySelectorAll(".langsw button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
-    busy = false; try { localStorage.setItem("fnLang", l); } catch (e) {}
+    busy = false;
   }
   function setT(n, e) { var lead = n.textContent.match(/^\s*/)[0], tail = n.textContent.match(/\s*$/)[0], v = lead + e + tail; if (n.textContent !== v) { n.textContent = v; } last.set(n, v); }
   function one(n) { if (last.get(n) === n.textContent) return; var p = n.parentElement; if (!p || p.closest("script,style,svg")) return; var e = tr(n.textContent); if (e === null) { orig.delete(n); return; } if (norm(n.textContent) === e) { last.set(n, n.textContent); return; } orig.set(n, n.textContent); setT(n, e); }
@@ -121,7 +121,8 @@
     });
   }).observe(document.body, { subtree: true, childList: true, characterData: true });
   document.querySelectorAll(".langsw button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.l); }); });
-  var q = new URLSearchParams(location.search).get("lang"), saved = null; try { saved = localStorage.getItem("fnLang"); } catch (e) {}
-  var start = q === "en" || q === "cs" ? q : saved || ((navigator.language || "cs").slice(0, 2) === "cs" || (navigator.language || "").slice(0, 2) === "sk" ? "cs" : "en");
-  if (start === "en") setTimeout(function () { apply("en"); }, 0); else apply("cs");
+  window.fnI18nAdd = function (cs, en) { if (!cs || !en) return; D[norm(cs)] = en; if (lang === "en") { busy = true; walk(document.body, true); busy = false; } };
+  // výchozí jazyk je vždy čeština; angličtina jen po kliknutí na EN nebo přes odkaz ?lang=en
+  try { localStorage.removeItem("fnLang"); } catch (e) {}
+  if (new URLSearchParams(location.search).get("lang") === "en") setTimeout(function () { apply("en"); }, 0); else apply("cs");
 })();

@@ -116,11 +116,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 var bar=document.getElementById('newsBar');if(!bar||!window.fetch)return;
 var key='';
 fetch('aktuality.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
-if(!a||!a.zobrazit)return;var en=document.documentElement.lang==='en';
+if(!a||!a.zobrazit)return;var en=false;
 key=(a.nadpis||'')+(a.text||'');try{if(localStorage.getItem('fnNews')===key)return;}catch(e){}
 document.getElementById('newsTitle').textContent=(en&&a.nadpis_en)||a.nadpis||'';
 document.getElementById('newsText').textContent=(en&&a.text_en)||a.text||'';
-document.getElementById('newsLink').href=a.odkaz||'#';bar.hidden=false;}).catch(function(){});
+document.getElementById('newsLink').href=a.odkaz||'#';if(window.fnI18nAdd){window.fnI18nAdd(a.nadpis,a.nadpis_en);window.fnI18nAdd(a.text,a.text_en);}bar.hidden=false;}).catch(function(){});
 document.getElementById('newsClose').addEventListener('click',function(){bar.hidden=true;try{localStorage.setItem('fnNews',key);}catch(e){}});
 })();
 (function(){
