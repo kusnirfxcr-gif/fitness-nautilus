@@ -2,6 +2,7 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "Ceník · bez zápisného": "Prices · no joining fee", "Vyber si, jak": "Choose how", "budeš chodit.": "you'll train.", "na jeden trénink": "for one workout", "Bez závazků, přijď si to vyzkoušet": "No commitment, just try it", "Bereme i MultiSport": "MultiSport accepted", "celý rok · vychází na": "full year · works out at", "Nevyužité měsíce ti vrátíme": "We refund unused months", "Výhody ročky, ale bez rizika": "Annual-pass value, zero risk", "Platí 7 dní v týdnu": "Valid 7 days a week", "Delší permanentky": "Longer passes", "Vstupy na kartu": "Multi-visit cards", "ušetříš 300 Kč": "save 300 CZK", "ušetříš 1 200 Kč": "save 1,200 CZK", "ušetříš 3 600 Kč": "save 3,600 CZK", 
     "strojů s fotkou a popisem": "machines with photos and descriptions", "Prohlédnout stroje": "Browse machines", "Všech 25 strojů s popisem": "All 25 machines explained",
     "Přijď si to vyzkoušet. Instruktáž strojů zdarma.": "Come and try it. Free machine intro.",
     "Jak k nám": "How to get here",
