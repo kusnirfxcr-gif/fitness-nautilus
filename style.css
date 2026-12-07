@@ -542,3 +542,5 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 /* karty nakopávačů bez obrysu po kliknutí */
 .vg-card,.vg-card:focus{outline:none !important}
 .vg-card:focus-visible{outline:2px solid #FFD400 !important;outline-offset:6px;border-radius:26px}
+/* úvodní fotka výš, aby byl vidět nápis PLATE-LOADED nad dlaždicemi */
+@media (min-width:761px){.hero-img{object-position:60% 88%}}
