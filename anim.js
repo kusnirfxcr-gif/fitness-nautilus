@@ -41,6 +41,8 @@
       .set(intro, { display: "none" });
   } else if (intro) { intro.style.display = "none"; }
   var played = intro && !reduce && !skip;
+  // okamžik, kdy se začne odkrývat úvod – podle něj se načasují další efekty (např. poukazy na mobilu)
+  window.fnHeroAt = played ? Math.max(0, tl.duration() - 0.5) : 0;
   tl.to(heroImg, { opacity: window.innerWidth > 1100 ? .95 : (window.innerWidth > 760 ? .42 : .5), scale: 1, duration: 1.6, ease: "power2.out" }, played ? "-=0.5" : 0)
     .to(lines, { yPercent: 0, opacity: 1, duration: .9, stagger: .12, ease: "power4.out" }, "<0.1")
     .to(heroBits, { y: 0, opacity: 1, duration: .7, stagger: .08 }, "<0.25")

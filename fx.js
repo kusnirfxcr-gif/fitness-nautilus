@@ -163,3 +163,84 @@
   $$("[data-x]", md).forEach(function (b) { b.addEventListener("click", close); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
+
+/* ---------- DÁRKOVÉ POUKAZY: tři karty vyjedou z pravého okraje (jen telefon) ---------- */
+(function () {
+  var peek = document.getElementById("gvPeek"); if (!peek) return;
+  var g = window.gsap;
+  if (!g || !window.matchMedia("(max-width: 760px)").matches) return;      // počítač: skryté v CSS
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { g.set(peek, { autoAlpha: 1 }); return; }                   // bez pohybu: jen ukázat, odkaz funguje normálně
+  var cards = Array.prototype.slice.call(peek.querySelectorAll(".gvp-c"));
+  var shines = peek.querySelectorAll(".gvp-c i"), tag = peek.querySelector(".gvp-tag"), stack = peek.querySelector(".gvp-stack");
+  var ROT = [15, 4.5, -6], idle = [], busy = false, shown = false, visible = true;
+
+  function startIdle() {
+    stopIdle();
+    cards.forEach(function (c, i) {            // lehké vznášení, každá karta jinak
+      idle.push(g.to(c, { y: i === 1 ? 4 : -4, rotation: ROT[i] + (1 - i) * 1.8 - .8, duration: 2.5 + i * .55, ease: "sine.inOut", yoyo: true, repeat: -1 }));
+    });
+    idle.push(g.fromTo(shines, { xPercent: -160, skewX: -18 }, { xPercent: 440, duration: 1.05, ease: "power2.inOut", stagger: .13, repeat: -1, repeatDelay: 4.4, delay: 1.2 }));   // odlesk
+    idle.push(g.timeline({ repeat: -1, repeatDelay: 6.2, delay: 4.6 })           // občas „zamávají“
+      .to(stack, { x: -13, rotation: -2.5, duration: .26, ease: "power2.out" })
+      .to(stack, { x: 0, rotation: 0, duration: 1, ease: "elastic.out(1,0.42)" }));
+    if (!visible) idle.forEach(function (t) { t.pause(); });
+  }
+  function stopIdle() { idle.forEach(function (t) { t.kill(); }); idle = []; g.set(stack, { x: 0, rotation: 0 }); }
+
+  function enter() {
+    shown = true;
+    g.set(peek, { autoAlpha: 1 });
+    g.set(cards, { x: 290, rotation: -24 });
+    g.set(shines, { xPercent: -160, skewX: -18 });
+    g.set(tag, { scale: .4, opacity: 0, transformOrigin: "100% 50%" });
+    g.timeline({ onComplete: startIdle })
+      .to(cards, { x: 0, rotation: function (i) { return ROT[i]; }, duration: 1, ease: "back.out(1.45)", stagger: .12 })
+      .to(tag, { scale: 1, opacity: 1, duration: .5, ease: "back.out(2.4)" }, "-=0.42")
+      .to(shines, { xPercent: 440, duration: .9, ease: "power2.inOut", stagger: .1 }, "-=0.35");
+  }
+  g.delayedCall((window.fnHeroAt || 0) + 1.2, enter);
+  // stránku poukazů a velký obrázek si telefon načte dopředu, aby přechod po ťuknutí nezadrhl
+  g.delayedCall((window.fnHeroAt || 0) + 2.6, function () {
+    try {
+      new Image().src = "assets/poukaz.webp?v=1";
+      var l = document.createElement("link"); l.rel = "prefetch"; l.href = peek.getAttribute("href"); document.head.appendChild(l);
+    } catch (err) {}
+  });
+
+  if ("IntersectionObserver" in window) {      // mimo obrazovku animace stojí
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      idle.forEach(function (t) { visible ? t.resume() : t.pause(); });
+    }).observe(peek);
+  }
+
+  var ov, layer;
+  function cleanup() { if (ov) ov.remove(); if (layer) layer.remove(); ov = layer = null; busy = false; if (shown) { g.set(peek, { autoAlpha: 1 }); startIdle(); } }
+  peek.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); if (busy) return; busy = true;
+    var href = peek.href, vw = window.innerWidth, vh = window.innerHeight;
+    try { sessionStorage.setItem("fnGv", "1"); } catch (err) {}
+    idle.forEach(function (t) { t.kill(); }); idle = [];
+    ov = document.createElement("div"); ov.className = "gv-ov";
+    layer = document.createElement("div"); layer.className = "gv-fly";
+    var w = cards[0].offsetWidth, h = cards[0].offsetHeight, W = Math.min(vw * .78, 340), sc = W / w, mid = cards[1].getBoundingClientRect();
+    var ox = mid.left + mid.width / 2, oy = mid.top + mid.height / 2, R = Math.hypot(vw, vh);
+    var clones = cards.map(function (c) {
+      var r = c.getBoundingClientRect(), k = c.cloneNode(true); k.className = "gv-fc"; k.removeAttribute("style");
+      k.style.width = w + "px"; k.style.height = h + "px"; k.style.left = (r.left + r.width / 2 - w / 2) + "px"; k.style.top = (r.top + r.height / 2 - h / 2) + "px";
+      layer.appendChild(k); g.set(k, { rotation: g.getProperty(c, "rotation") }); return k;
+    });
+    document.body.appendChild(ov); document.body.appendChild(layer);
+    g.set(peek, { autoAlpha: 0 });
+    g.set(ov, { clipPath: "circle(0px at " + ox + "px " + oy + "px)" });
+    var tl = g.timeline({ onComplete: function () { window.location.href = href; } });
+    tl.to(ov, { clipPath: "circle(" + R + "px at " + ox + "px " + oy + "px)", duration: .62, ease: "power2.inOut" }, 0);
+    clones.forEach(function (k, i) {
+      var r = k.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      tl.to(k, { x: vw / 2 - cx, y: vh / 2 - cy + (i - 1) * h * sc * .62, rotation: (1 - i) * 7, scale: sc, duration: .66, ease: "power3.inOut" }, i * .045);
+    });
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) cleanup(); });   // návrat tlačítkem Zpět
+})();

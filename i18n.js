@@ -2,6 +2,7 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "Dárkové poukazy": "Gift vouchers", "Dárkové poukazy – skvělý dárek. Zobrazit": "Gift vouchers – a great gift. View", "Tip na dárek": "Gift tip", "Dárkový poukaz na permanentku": "Gift voucher for a pass", "K dostání na recepci na počkání, ve žluté obálce.": "Available at the reception while you wait, in a yellow envelope.", "Více o poukazech": "More about vouchers", "Poukazy": "Vouchers", "Dárek na počkání": "A gift while you wait", "Dárkový poukaz Fitness Nautilus": "Fitness Nautilus gift voucher", 
     "Předchozí příspěvek": "Previous post", "Další příspěvek": "Next post",
     "PŘÍSPĚVEK · INSTAGRAM": "POST · INSTAGRAM",
     "185 hodnocení na Googlu": "185 reviews on Google", "Další recenze": "Next review", "Předchozí recenze": "Previous review", "Zobrazit na Googlu": "See on Google", 

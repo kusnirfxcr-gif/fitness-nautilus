@@ -12,6 +12,9 @@ Nový web posilovny Fitness Nautilus (Na Bělidle 900, Vrchlabí) v barvách žl
 Žádný build ani závislosti. Stačí otevřít `index.html` v prohlížeči.
 
 - `compare.html` – srovnání současného a nového webu vedle sebe (mobil / počítač), na prezentaci
+- `stroje.html`, `stroje.css`, `stroje.js`, `stroje-data.js` – stránka se všemi 25 stroji (texty a fotky se upravují ve `stroje-data.js`)
+- `poukazy.html`, `poukazy.css`, `poukazy.js` – stránka Dárkové poukazy. Na telefonu na ni vede animace tří poukazů v úvodu hlavní stránky (kód ve `fx.js`, část „DÁRKOVÉ POUKAZY“), na počítači pruh pod ceníkem a tlačítko v menu Ceník
+- `assets/poukaz.webp|jpg` (velký) a `assets/poukaz-s.webp|jpg` (malý) – obrázek poukazu překreslený podle skutečného poukazu
 - Formulář „Ozvi se“ zatím otevře předvyplněný e-mail na stepan.domorad@seznam.cz. Pro odesílání bez e-mailového klienta stačí napojit např. Formspree.
 
 ## Zveřejnění přes GitHub Pages
@@ -23,6 +26,12 @@ Settings → Pages → Source: *Deploy from a branch* → branch `main`, složka
 - fotka Štěpána Domoráda (sekce Trenér)
 - mapa Google Maps (sekce Kontakt)
 - označení „oficiální Hammer Strength gym“ používat jen se souhlasem značky / distributora
+
+## Dárkové poukazy – co si ohlídat
+
+- Ceny permanentek na stránce poukazů jsou opsané z ceníku. Když se ceník změní, uprav je i v `poukazy.html` (část „Na co je“).
+- Odpočet do Štědrého dne se ukazuje sám jen od 9. 11. do 23. 12., jindy je schovaný.
+- Text vychází z článku „Dárkové poukazy – skvělý dárek“ na původním webu a ze storky na Instagramu („skvělý dárek“, „na počkání na baru“).
 
 ## Jak upravit pruh s aktualitami (bez programování)
 
