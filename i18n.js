@@ -2,6 +2,7 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "© 2011–2026 Fitness Nautilus Vrchlabí. Všechna práva vyhrazena. Texty, fotografie a grafika webu jsou chráněny autorským právem; jejich kopírování a další šíření bez souhlasu provozovatele není dovoleno. Hammer Strength, Life Fitness, Nautilus a Veiny Galaxy jsou ochranné známky svých vlastníků. Fotografie trenéra: @adyvecera_photography.": "© 2011–2026 Fitness Nautilus Vrchlabí. All rights reserved. Texts, photos and graphics on this site are protected by copyright; copying or redistributing them without the operator's consent is not permitted. Hammer Strength, Life Fitness, Nautilus and Veiny Galaxy are trademarks of their respective owners. Trainer photo: @adyvecera_photography.",
     "Dárkové poukazy": "Gift vouchers", "Dárkové poukazy – skvělý dárek. Zobrazit": "Gift vouchers – a great gift. View", "Tip na dárek": "Gift tip", "Dárkový poukaz na permanentku": "Gift voucher for a pass", "K dostání na recepci na počkání, ve žluté obálce.": "Available at the reception while you wait, in a yellow envelope.", "Více o poukazech": "More about vouchers", "Poukazy": "Vouchers", "Dárek na počkání": "A gift while you wait", "Dárkový poukaz Fitness Nautilus": "Fitness Nautilus gift voucher", 
     "Předchozí příspěvek": "Previous post", "Další příspěvek": "Next post",
     "PŘÍSPĚVEK · INSTAGRAM": "POST · INSTAGRAM",
