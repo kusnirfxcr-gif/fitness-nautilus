@@ -802,3 +802,29 @@ body.qz-on{overflow:hidden}
 .legal-w{max-width:1280px;margin:0 auto;padding:0 24px 26px}
 .legal{margin:0;font-size:11px;line-height:1.6;color:#5E5E58;max-width:900px}
 @media (max-width:760px){.legal-w{padding-bottom:96px}}
+/* Bar ve fitku: YES MĚ, lednice, doplňky */
+.bar-s{max-width:1280px;margin:0 auto;padding:clamp(72px,9vw,120px) 24px 0}
+.bs-grid{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:18px;margin-top:34px;align-items:stretch}
+.bs-p{position:relative;display:flex;flex-direction:column;gap:18px;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:26px 24px;min-width:0;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.bs-p:hover{border-color:rgba(255,212,0,.45);transform:translateY(-4px)}
+.bs-yes{background:radial-gradient(120% 70% at 100% 0,rgba(255,212,0,.16),transparent 60%),#111}
+.bs-fr{background:radial-gradient(120% 70% at 0 0,rgba(124,255,58,.12),transparent 60%),#111}
+.bs-top h3{margin:10px 0 8px;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.04;text-transform:uppercase;color:#F5F5F0}
+.bs-top p{margin:0;font-size:14.5px;line-height:1.6;color:#B5B5AE}
+.bs-tag{display:inline-block;padding:6px 11px;border-radius:999px;background:#FFD400;color:#0A0A0A;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.bs-fr .bs-tag,.bs-sup .bs-tag{background:rgba(255,255,255,.08);color:#FFD400}
+.bs-menu,.bs-list,.bs-brands{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bs-menu li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px dashed rgba(255,255,255,.12);font-size:14.5px;line-height:1.4;color:#E6E6DF}
+.bs-menu li b{flex:none;font-family:Anton,sans-serif;font-weight:400;font-size:19px;color:#FFD400;letter-spacing:.3px;white-space:nowrap}
+.bs-fine{margin:auto 0 0;font-size:12px;line-height:1.5;color:#8E8E87}
+.bs-list{gap:10px}
+.bs-list li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04)}
+.bs-list i{flex:none;width:10px;height:34px;border-radius:6px;background:var(--d);box-shadow:0 0 18px var(--d)}
+.bs-list span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#A8A8A1;line-height:1.35}
+.bs-list b{font-size:15.5px;font-weight:800;color:#F5F5F0}
+.bs-brands li{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.bs-b{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.4px;text-transform:uppercase;color:#F5F5F0;display:flex;align-items:center;gap:10px}
+.bs-b em{font-family:inherit;font-style:normal;font-size:10px;font-weight:800;letter-spacing:2px;padding:4px 8px;border-radius:999px;background:#FF5A1F;color:#0A0A0A;font-family:system-ui,sans-serif}
+.bs-d{font-size:13.5px;line-height:1.55;color:#B5B5AE}
+@media (max-width:1080px){.bs-grid{grid-template-columns:1fr 1fr}.bs-yes{grid-column:1/-1}}
+@media (max-width:700px){.bs-grid{grid-template-columns:minmax(0,1fr)}.bs-p{padding:22px 18px}.bs-menu li{font-size:14px}}
