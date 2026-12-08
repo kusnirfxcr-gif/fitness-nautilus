@@ -828,3 +828,7 @@ body.qz-on{overflow:hidden}
 .bs-d{font-size:13.5px;line-height:1.55;color:#B5B5AE}
 @media (max-width:1080px){.bs-grid{grid-template-columns:1fr 1fr}.bs-yes{grid-column:1/-1}}
 @media (max-width:700px){.bs-grid{grid-template-columns:minmax(0,1fr)}.bs-p{padding:22px 18px}.bs-menu li{font-size:14px}}
+.bs-th{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--d),0 10px 24px -10px var(--d)}
+.bs-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bs-list li:hover .bs-th img{transform:scale(1.12)}
+.bs-list li{padding:10px 12px}

@@ -18,7 +18,7 @@
 <script>(function(){var d=document.documentElement,seen=false;try{seen=sessionStorage.getItem("fnIntro")==="1";sessionStorage.setItem("fnIntro","1");}catch(e){}if(seen||location.hash)d.classList.add("nointro");})();document.documentElement.classList.add("gs");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("gs");},3000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796746314">
+<link rel="stylesheet" href="style.css?v=1796747365">
 </head>
 <body>
 <div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -44,7 +44,7 @@
 <a href="#cenik" data-mega="megaCenik" aria-haspopup="true" aria-expanded="false">Ceník</a>
 <a href="stroje.html" data-mega="megaStroje" aria-haspopup="true" aria-expanded="false">Stroje<sup>25</sup></a>
 <a href="#galerie" data-mega="megaGal" aria-haspopup="true" aria-expanded="false">Galerie</a>
-<a class="vg" href="#veiny" id="vgNav" data-mega="megaVG" aria-haspopup="true" aria-expanded="false">Nakopávače<sup>5</sup></a>
+<a class="vg" href="#bar" id="vgNav" data-mega="megaVG" aria-haspopup="true" aria-expanded="false">Doplňky</a>
 <a href="#trener" data-mega="megaTren" aria-haspopup="true" aria-expanded="false">Trenér</a>
 <a href="#kontakt" data-mega="megaKont" aria-haspopup="true" aria-expanded="false">Kontakt</a>
 </nav>
@@ -87,13 +87,14 @@
 <div class="side"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Nautilus,+Na+B%C4%9Blidle+900,+543+01+Vrchlab%C3%AD">Navigovat</a><a class="mbtn ghost" href="#kontakt">Mapa a formulář</a></div>
 </div>
 <div class="mega" id="megaVG">
-<div class="dd-txt"><small>VEINY GALAXY</small><b>Vyber si svou galaxii</b><p>Ukaž na kartu a vytáhni si ji.</p></div>
-<div class="fan"><a class="fcard" href="#veiny" data-vg="0" style="--i:-2;--d:2;--acc:#FF5A1F;z-index:1"><img decoding="async" src="assets/thumb/vg-andromeda.jpg?v=3" alt=""><span>Andromeda On Crack</span></a><a class="fcard" href="#veiny" data-vg="1" style="--i:-1;--d:0.5;--acc:#4DA3FF;z-index:2"><img decoding="async" src="assets/thumb/vg-fatality.jpg" alt=""><span>Fatality</span></a><a class="fcard" href="#veiny" data-vg="2" style="--i:0;--d:0;--acc:#FF2E3B;z-index:3"><img decoding="async" src="assets/thumb/vg-pumpjunky.jpg" alt=""><span>Pump Junky</span></a><a class="fcard" href="#veiny" data-vg="3" style="--i:1;--d:0.5;--acc:#FF3FA4;z-index:2"><img decoding="async" src="assets/thumb/vg-methrage.jpg" alt=""><span>Meth Rage</span></a><a class="fcard" href="#veiny" data-vg="4" style="--i:2;--d:2;--acc:#FF6FD0;z-index:1"><img decoding="async" src="assets/thumb/vg-versionone.jpg" alt=""><span>Version One</span></a></div>
-<div class="list"><a href="#veiny" data-vg="0" style="--acc:#FF5A1F">Andromeda On Crack<i></i></a><a href="#veiny" data-vg="1" style="--acc:#4DA3FF">Fatality<i></i></a><a href="#veiny" data-vg="2" style="--acc:#FF2E3B">Pump Junky<i></i></a><a href="#veiny" data-vg="3" style="--acc:#FF3FA4">Meth Rage<i></i></a><a href="#veiny" data-vg="4" style="--acc:#FF6FD0">Version One<i></i></a><a href="#kase" style="--acc:#3B8CFF">Rýžové kaše<i></i></a><a href="#bar" style="--acc:#FFD400">Co je na baru<i></i></a></div>
+<div class="dd-txt"><small>DOPLŇKY NA BARU</small><b>Protein, nakopávač, kaše</b><p>Všechno koupíš přímo na baru ve fitku. Ukaž na kartu a vytáhni si ji.</p></div>
+<div class="fan"><a class="fcard" href="#bar" style="--i:-1.6;--d:1;--acc:#FF3B3B;z-index:2"><img decoding="async" src="assets/thumb/vg-whey.jpg" alt=""><span>Whey Protein</span></a><a class="fcard" href="#veiny" data-vg="0" style="--i:0;--d:0;--acc:#FF5A1F;z-index:3"><img decoding="async" src="assets/thumb/vg-andromeda.jpg?v=3" alt=""><span>Předtréninkovky</span></a><a class="fcard" href="#kase" style="--i:1.6;--d:1;--acc:#3B8CFF;z-index:2"><img decoding="async" src="assets/thumb/vg-kase.jpg" alt=""><span>Rýžové kaše</span></a></div>
+<div class="list"><a href="#bar" style="--acc:#FF3B3B">Proteiny GF a Veiny<i></i></a><a href="#veiny" data-vg="0" style="--acc:#FF5A1F">Předtréninkovky Veiny Galaxy<i></i></a><a href="#kase" style="--acc:#3B8CFF">Rýžové kaše<i></i></a><a href="#bar" style="--acc:#7CFF3A">Drinky z lednice<i></i></a><a href="#bar" style="--acc:#FFD400">YES MĚ krabičky<i></i></a></div>
+</div>
 </div>
 </header>
 <div class="mmenu" id="mMenu" aria-hidden="true">
-<nav aria-label="Mobilní menu"><a href="#flex"><small>01</small><span><b>Flex</b><em>Vratná permanentka</em></span></a><a href="#cenik"><small>02</small><span><b>Ceník</b><em>Vstupy a permanentky</em></span></a><a href="poukazy.html"><small>03</small><span><b>Poukazy</b><em>Dárek na počkání</em></span></a><a href="stroje.html"><small>04</small><span><b>Stroje</b><em>7 profi značek</em></span></a><a href="#galerie"><small>05</small><span><b>Galerie</b><em>Jak to u nás vypadá</em></span></a><a href="#veiny"><small>06</small><span><b>Nakopávače</b><em>Veiny Galaxy na baru</em></span></a><a href="#bar"><small>07</small><span><b>Bar</b><em>Jídlo, drinky, doplňky</em></span></a><a href="#trener"><small>08</small><span><b>Trenér</b><em>Štěpán Domorád</em></span></a><a href="#kontakt"><small>09</small><span><b>Kontakt</b><em>Mapa a otevírací doba</em></span></a></nav>
+<nav aria-label="Mobilní menu"><a href="#flex"><small>01</small><span><b>Flex</b><em>Vratná permanentka</em></span></a><a href="#cenik"><small>02</small><span><b>Ceník</b><em>Vstupy a permanentky</em></span></a><a href="poukazy.html"><small>03</small><span><b>Poukazy</b><em>Dárek na počkání</em></span></a><a href="stroje.html"><small>04</small><span><b>Stroje</b><em>7 profi značek</em></span></a><a href="#galerie"><small>05</small><span><b>Galerie</b><em>Jak to u nás vypadá</em></span></a><a href="#bar"><small>06</small><span><b>Doplňky</b><em>Proteiny, nakopávače, kaše</em></span></a><a href="#bar"><small>07</small><span><b>Bar</b><em>Drinky a YES MĚ krabičky</em></span></a><a href="#trener"><small>08</small><span><b>Trenér</b><em>Štěpán Domorád</em></span></a><a href="#kontakt"><small>09</small><span><b>Kontakt</b><em>Mapa a otevírací doba</em></span></a></nav>
 <div class="mm-foot">
 <a class="mbtn" href="tel:+420777822881">Zavolat 777 822 881</a>
 <a class="mbtn ghost" href="#zacni-instruktaz">První trénink</a>
@@ -463,11 +464,10 @@
 <article class="bs-p bs-fr">
 <div class="bs-top"><span class="bs-tag">Lednice u baru</span><h3>Vychlazené drinky</h3><p>Energie před tréninkem nebo osvěžení po něm. Vezmi z lednice a zaplať na baru.</p></div>
 <ul class="bs-list">
-<li><i style="--d:#7CFF3A"></i><span><b>Monster Energy</b>vlastní lednice plná Monsterů</span></li>
-<li><i style="--d:#FF3B3B"></i><span><b>C4 Energy</b>předtréninkový energy drink</span></li>
-<li><i style="--d:#FFD400"></i><span><b>Další energy drinky</b>různé značky a příchutě</span></li>
-<li><i style="--d:#4DA3FF"></i><span><b>Iontové a funkční nápoje</b>na doplnění tekutin</span></li>
-<li><i style="--d:#E8E8E0"></i><span><b>Voda</b>když chceš jen pít</span></li>
+<li style="--d:#7CFF3A"><picture class="bs-th"><source type="image/webp" srcset="assets/bar/monster.webp"><img src="assets/bar/monster.jpg" alt="Lednice s Monster Energy ve Fitness Nautilus" width="200" height="200" loading="lazy" decoding="async"></picture><span><b>Monster Energy</b>vlastní lednice plná Monsterů</span></li>
+<li style="--d:#FF3B3B"><picture class="bs-th"><source type="image/webp" srcset="assets/bar/c4.webp"><img src="assets/bar/c4.jpg" alt="Plechovky C4 Energy v lednici u baru" width="200" height="200" loading="lazy" decoding="async"></picture><span><b>C4 Energy</b>předtréninkový energy drink</span></li>
+<li style="--d:#FFD400"><picture class="bs-th"><source type="image/webp" srcset="assets/bar/energy.webp"><img src="assets/bar/energy.jpg" alt="Energy drinky v lednici u baru" width="200" height="200" loading="lazy" decoding="async"></picture><span><b>Další energy drinky</b>různé značky a příchutě</span></li>
+<li style="--d:#4DA3FF"><picture class="bs-th"><source type="image/webp" srcset="assets/bar/ion.webp"><img src="assets/bar/ion.jpg" alt="Iontové nápoje a voda v lednici u baru" width="200" height="200" loading="lazy" decoding="async"></picture><span><b>Iontové nápoje a voda</b>na doplnění tekutin</span></li>
 </ul>
 </article>
 <article class="bs-p bs-sup">
@@ -566,7 +566,7 @@
 </nav>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="i18n.js?v=1796746314"></script>
+<script src="i18n.js?v=1796747365"></script>
 <script src="script.js?v=1796687523"></script>
 <script src="anim.js?v=1796687523"></script>
 <script src="vendor/lenis.min.js"></script>

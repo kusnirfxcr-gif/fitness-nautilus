@@ -2,6 +2,17 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "DOPLŇKY NA BARU": "SUPPLEMENTS AT THE BAR",
+    "Protein, nakopávač, kaše": "Protein, pre-workout, cream of rice",
+    "Všechno koupíš přímo na baru ve fitku. Ukaž na kartu a vytáhni si ji.": "Buy it all right at the gym bar. Point at a card to pull it out.",
+    "Předtréninkovky": "Pre-workouts",
+    "Proteiny GF a Veiny": "GF and Veiny proteins",
+    "Předtréninkovky Veiny Galaxy": "Veiny Galaxy pre-workouts",
+    "Drinky z lednice": "Drinks from the fridge",
+    "Proteiny, nakopávače, kaše": "Protein, pre-workouts, cream of rice",
+    "Drinky a YES MĚ krabičky": "Drinks and YES MĚ meal boxes",
+    "Whey Protein": "Whey Protein",
+    "Iontové nápoje a voda": "Isotonic drinks and water",
     "Bar ve fitku": "Gym bar",
     "Na baru.": "At the bar.",
     "Jídlo, drinky, doplňky.": "Food, drinks, supplements.",
