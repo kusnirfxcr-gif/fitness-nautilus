@@ -185,3 +185,16 @@ function go(n,user){i=(n+R.length)%R.length;
 function tick(){if(!hold&&!document.hidden)go(i+1);}
 paint();T=setInterval(tick,7000);
 })();
+/* mobilní menu: svítí položka sekce, ve které právě jsi */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.mmenu nav a[href^="#"]'));if(!links.length)return;
+  var map={kase:'#veiny'},ids=['flex','cenik','galerie','veiny','kase','bar','trener','kontakt'];
+  var secs=ids.map(function(i){return document.getElementById(i);}).filter(Boolean),tk=0;
+  function upd(){tk=0;var y=innerHeight*.4,cur=null;
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s;});
+    var h=cur?(map[cur.id]||'#'+cur.id):null;
+    links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===h);});}
+  addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(upd);},{passive:true});
+  var mm=document.querySelector('.mmenu');if(mm&&window.MutationObserver)new MutationObserver(upd).observe(mm,{attributes:true,attributeFilter:['class']});
+  upd();
+})();
