@@ -95,7 +95,7 @@ window.FN_STROJE = [
   { b: "hs", n: "Behind Neck Press", img: "assets/stroje/behind-neck-press.jpg", p: ["ramena"], t: ["plate", "iso", "rarita"],
     cs: "Tlak za hlavu po vedené dráze. Vzácný kus, který zatíží střední část ramen jinak než klasický Shoulder Press, a každá ruka pracuje zvlášť.",
     en: "A behind-the-neck press on a guided path. A rare piece that loads the middle delts differently from the regular Shoulder Press, with each arm working on its own." },
-  { b: "hs", n: "H-Squat", img: "assets/stroje/h-squat.jpg", p: ["nohy", "hyzde"], t: ["plate", "rarita", "legenda"],
+  { b: "hs", n: "H-Squat", img: "assets/stroje/h-squat-2.jpg", p: ["nohy", "hyzde"], t: ["plate", "rarita", "legenda"],
     cs: "Přezdívaný Legasaurus. Vyrobilo se jich jen 600 a v Česku ho najdeš pouze ve Vrchlabí. Přes 2,5 metru vysoký stroj, na který se leze po schodech, a dřep v obrovském rozsahu bez zátěže na páteř.",
     en: "Nicknamed the Legasaurus. Only 600 were ever made and in Czechia you'll find it only in Vrchlabí. Over 2.5 metres tall, you climb steps to get in, and you squat through a huge range with no load on the spine." },
   { b: "hs", n: "V-Squat", img: "assets/stroje/v-squat.jpg", p: ["nohy", "hyzde"], t: ["plate"],
