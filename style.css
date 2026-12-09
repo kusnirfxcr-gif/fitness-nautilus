@@ -832,3 +832,9 @@ body.qz-on{overflow:hidden}
 .bs-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .bs-list li:hover .bs-th img{transform:scale(1.12)}
 .bs-list li{padding:10px 12px}
+/* kompaktnější dlaždice mobilního menu */
+.mmenu nav{gap:6px}
+.mmenu nav a{padding:9px 14px;border-radius:14px;gap:12px}
+.mmenu b{font-size:20px;line-height:1.05}
+.mmenu em{font-size:12px}
+.mmenu small{font-size:11px}
