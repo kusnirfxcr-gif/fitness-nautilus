@@ -838,3 +838,7 @@ body.qz-on{overflow:hidden}
 .mmenu b{font-size:20px;line-height:1.05}
 .mmenu em{font-size:12px}
 .mmenu small{font-size:11px}
+/* mobil: posuvník kaší nesmí ořezávat zvednutou kartu a její glow */
+@media (max-width:620px){
+  .k-grid{padding:16px 24px 48px;margin:-16px -24px -40px}
+}
