@@ -12,7 +12,7 @@ Nový web posilovny Fitness Nautilus (Na Bělidle 900, Vrchlabí) v barvách žl
 Žádný build ani závislosti. Stačí otevřít `index.html` v prohlížeči.
 
 - `compare.html` – srovnání současného a nového webu vedle sebe (mobil / počítač), na prezentaci
-- `stroje.html`, `stroje.css`, `stroje.js`, `stroje-data.js` – stránka se všemi 25 stroji (texty a fotky se upravují ve `stroje-data.js`)
+- `stroje.html`, `stroje.css`, `stroje.js`, `stroje-data.js` – stránka s 80 stroji (texty se upravují ve `stroje-data.js`, fotky nových strojů jsou v `assets/stroje/`)
 - `poukazy.html`, `poukazy.css`, `poukazy.js` – stránka Dárkové poukazy. Na telefonu na ni vede animace tří poukazů v úvodu hlavní stránky (kód ve `fx.js`, část „DÁRKOVÉ POUKAZY“), na počítači pruh pod ceníkem a tlačítko v menu Ceník
 - `assets/poukaz.webp|jpg` (velký) a `assets/poukaz-s.webp|jpg` (malý) – obrázek poukazu překreslený podle skutečného poukazu
 - Formulář „Ozvi se“ zatím otevře předvyplněný e-mail na stepan.domorad@seznam.cz. Pro odesílání bez e-mailového klienta stačí napojit např. Formspree.

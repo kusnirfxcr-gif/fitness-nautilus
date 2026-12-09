@@ -8,17 +8,19 @@
   var add = window.fnI18nAdd || function () {};
   var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var src = function (m) { return /^(assets\/|https?:)/.test(m.img) ? m.img : BASE + m.img; };
+  var hot = { top: 1, legenda: 1, rarita: 1, novinka: 1 };
 
   /* překlady textů této stránky */
   [["Zpět na web", "Back to site"], ["Instruktáž zdarma", "Free induction"], ["Vybavení posilovny", "Gym equipment"],
    ["Každý stroj.", "Every machine."], ["Pod jednou", "Under one"], ["střechou.", "roof."],
-   ["25 profi strojů Hammer Strength, Life Fitness a Nautilus. Klikni na kterýkoli a uvidíš, na co je a proč ho budeš mít rád.", "25 pro machines from Hammer Strength, Life Fitness and Nautilus. Tap any of them to see what it's for and why you'll love it."],
+   ["80 profi strojů Hammer Strength, Life Fitness a Nautilus. Klikni na kterýkoli a uvidíš, na co je a proč ho budeš mít rád.", "80 pro machines from Hammer Strength, Life Fitness and Nautilus. Tap any of them to see what it's for and why you'll love it."],
    ["Vše", "All"], ["Všechny partie", "All muscles"], ["Pro tuhle kombinaci tu nic není. Zkus jinou partii.", "Nothing matches this combination. Try another muscle group."],
    ["A k tomu", "And on top"], ["Všechno, co", "Everything else"], ["potřebuješ navíc.", "you need."],
    ["Kladková věž", "Cable tower"], ["Spodní a horní kladka, protisměrné kladky, zakopávání ve stoje, shyby a kliky s dopomocí.", "Low and high pulleys, crossover cables, standing leg curls, assisted pull-ups and dips."],
    ["Bradla a břicho", "Dips and abs"], ["Bradla s přednožováním, lavice na břicho a výpony vsedě na lýtka.", "Dip station with leg raises, an ab bench and seated calf raises."],
    ["Grünsport a Trofit", "Grünsport and Trofit"], ["Další posilovací stroje, lavice a jednoručky.", "More strength machines, benches and dumbbells."],
-   ["Kardio zóna", "Cardio zone"], ["Nautilus, Matrix a Star Trac na zahřátí i spalování.", "Nautilus, Matrix and Star Trac for warm-ups and fat burning."],
+   ["Kardio zóna", "Cardio zone"], ["Cybex SPARC, spinningová kola Johnny G Spirit JB950, Matrix a Star Trac na zahřátí i spalování.", "Cybex SPARC, Johnny G Spirit JB950 indoor cycles, Matrix and Star Trac for warm-ups and fat burning."],
    ["LIFE FITNESS ZÓNA", "LIFE FITNESS ZONE"], ["KARDIO ZÓNA", "CARDIO ZONE"],
    ["Nevíš, jak na to?", "Not sure how to start?"], ["Štěpán ti všechny stroje ukáže zdarma a nastaví je přesně na tebe.", "Štěpán will show you every machine for free and set it up just for you."],
    ["Chci instruktáž", "Book an induction"], ["Fitness Nautilus · Na Bělidle 900, Vrchlabí · Otevřeno 7 dní v týdnu", "Fitness Nautilus · Na Bělidle 900, Vrchlabí · Open 7 days a week"],
@@ -74,7 +76,7 @@
     var a = document.createElement("article"); a.className = "mc"; a.tabIndex = 0; a.setAttribute("role", "button");
     a.setAttribute("aria-label", Z[m.b].n + " " + m.n); a.dataset.id = m.id; a.style.setProperty("--bc", Z[m.b].c);
     a.innerHTML = '<div class="mc-img"><span class="mc-no">' + pad(m.i + 1) + "</span>" + (m.t.indexOf("top") > -1 ? '<span class="mc-top">TOP 10</span>' : "") +
-      '<img loading="lazy" decoding="async" src="' + BASE + m.img + '" alt="' + Z[m.b].n + " " + m.n + '"></div>' +
+      '<img loading="lazy" decoding="async" src="' + src(m) + '" alt="' + Z[m.b].n + " " + m.n + '"></div>' +
       '<div class="mc-body"><span class="mc-brand"><i></i>' + Z[m.b].n + "</span><h3>" + m.n + "</h3><p>" + m.cs + "</p>" +
       '<div class="mc-foot"><div class="tags">' + tagHtml(m.p, P) + '</div><span class="mc-go">' + arrow + "</span></div></div>";
     a.addEventListener("click", function () { openMd(m.i); });
@@ -106,11 +108,11 @@
   function fill(m) {
     $("#mdNo").textContent = pad(m.i + 1);
     $("#mdTop").style.display = m.t.indexOf("top") > -1 ? "" : "none";
-    var img = $("#mdImg"); img.src = BASE + m.img; img.alt = Z[m.b].n + " " + m.n;
+    var img = $("#mdImg"); img.src = src(m); img.alt = Z[m.b].n + " " + m.n;
     var br = $("#mdBrand"); br.style.setProperty("--bc", Z[m.b].c); br.innerHTML = "<i></i>" + Z[m.b].n;
     $("#mdName").textContent = m.n; $("#mdDesc").textContent = m.cs;
     $("#mdP").innerHTML = tagHtml(m.p, P);
-    $("#mdT").innerHTML = m.t.map(function (k) { return '<span class="tag' + (k === "top" || k === "legenda" ? " y" : "") + '">' + T[k][0] + "</span>"; }).join("");
+    $("#mdT").innerHTML = m.t.map(function (k) { return '<span class="tag' + (hot[k] ? " y" : "") + '">' + T[k][0] + "</span>"; }).join("");
     var list = vis.length ? vis : S, k = list.indexOf(m);
     $("#mdPos").textContent = pad((k > -1 ? k : m.i) + 1) + " / " + pad(list.length);
     try { history.replaceState(null, "", "#" + m.id); } catch (e) {}
