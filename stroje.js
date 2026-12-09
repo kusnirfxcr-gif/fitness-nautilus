@@ -14,7 +14,7 @@
   /* překlady textů této stránky */
   [["Zpět na web", "Back to site"], ["Instruktáž zdarma", "Free induction"], ["Vybavení posilovny", "Gym equipment"],
    ["Každý stroj.", "Every machine."], ["Pod jednou", "Under one"], ["střechou.", "roof."],
-   ["80 profi strojů Hammer Strength, Life Fitness a Nautilus. Klikni na kterýkoli a uvidíš, na co je a proč ho budeš mít rád.", "80 pro machines from Hammer Strength, Life Fitness and Nautilus. Tap any of them to see what it's for and why you'll love it."],
+   ["72 profi strojů Hammer Strength a Life Fitness. Klikni na kterýkoli a uvidíš, na co je a proč ho budeš mít rád.", "72 pro machines from Hammer Strength and Life Fitness. Tap any of them to see what it's for and why you'll love it."],
    ["Vše", "All"], ["Všechny partie", "All muscles"], ["Pro tuhle kombinaci tu nic není. Zkus jinou partii.", "Nothing matches this combination. Try another muscle group."],
    ["A k tomu", "And on top"], ["Všechno, co", "Everything else"], ["potřebuješ navíc.", "you need."],
    ["Kladková věž", "Cable tower"], ["Spodní a horní kladka, protisměrné kladky, zakopávání ve stoje, shyby a kliky s dopomocí.", "Low and high pulleys, crossover cables, standing leg curls, assisted pull-ups and dips."],
@@ -39,6 +39,7 @@
   /* čísla v úvodu */
   var stats = $("#stats");
   [["hs", "strojů Hammer Strength"], ["lf", "strojů Life Fitness"], ["nt", "strojů Nautilus Nitro"]].forEach(function (a) {
+    if (!cnt(a[0])) return;
     var b = document.createElement("button"); b.type = "button"; b.className = "stat"; b.style.setProperty("--sc", Z[a[0]].c);
     b.innerHTML = "<b>" + cnt(a[0]) + "</b><span>" + a[1] + "</span>";
     b.addEventListener("click", function () { setBrand(a[0]); $("#filtr").scrollIntoView({ behavior: "smooth" }); });
@@ -47,7 +48,7 @@
 
   /* filtr značek */
   var brand = "all", part = "all", seg = $("#seg"), pill = seg.querySelector(".pill");
-  [["all", "Vše", S.length]].concat(Object.keys(Z).map(function (k) { return [k, Z[k].n, cnt(k)]; })).forEach(function (a) {
+  [["all", "Vše", S.length]].concat(Object.keys(Z).filter(cnt).map(function (k) { return [k, Z[k].n, cnt(k)]; })).forEach(function (a) {
     var b = document.createElement("button"); b.type = "button"; b.dataset.b = a[0]; b.setAttribute("aria-pressed", a[0] === "all");
     b.innerHTML = "<span>" + a[1] + "</span><i>" + a[2] + "</i>";
     b.addEventListener("click", function () { setBrand(a[0]); });
