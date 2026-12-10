@@ -904,3 +904,6 @@ html.ak-lock,html.ak-lock body{overflow:hidden}
 .akd-txt p{margin:0 0 14px;font-size:17px;line-height:1.75;color:#D6D6D0;overflow-wrap:anywhere}
 .akd-txt a{color:#FFD400}
 @media (prefers-reduced-motion:reduce){.ak-card,.ak-img img,.akd,.akd-in{transition:none}}
+
+/* běžící pásky se značkami vždy nad fotkou z úvodu */
+.tape{position:relative;z-index:6}
