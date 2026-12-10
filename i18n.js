@@ -2,6 +2,13 @@
    Překládá texty na stránce podle slovníku níže. Nový text = přidat řádek "česky": "anglicky". */
 (function () {
   var D = {
+    "Aktuality": "News",
+    "nového.": "new.",
+    "Otevírací doba o svátcích, nové stroje a všechno, co se děje na Bělidle.": "Holiday opening hours, new machines and everything happening at Na Bělidle.",
+    "Starší aktuality": "Older news",
+    "Číst dál": "Read more",
+    "Novinky z fitka": "News from the gym",
+    "Správa": "Admin",
     "DOPLŇKY NA BARU": "SUPPLEMENTS AT THE BAR",
     "Protein, nakopávač, kaše": "Protein, pre-workout, cream of rice",
     "Všechno koupíš přímo na baru ve fitku. Ukaž na kartu a vytáhni si ji.": "Buy it all right at the gym bar. Point at a card to pull it out.",

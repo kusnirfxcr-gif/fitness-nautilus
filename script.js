@@ -188,7 +188,7 @@ paint();T=setInterval(tick,7000);
 /* mobilní menu: svítí položka sekce, ve které právě jsi */
 (function(){
   var links=[].slice.call(document.querySelectorAll('.mmenu nav a[href^="#"]'));if(!links.length)return;
-  var map={kase:'#veiny'},ids=['flex','cenik','galerie','veiny','kase','bar','trener','kontakt'];
+  var map={kase:'#veiny'},ids=['flex','cenik','galerie','veiny','kase','bar','aktuality','trener','kontakt'];
   var secs=ids.map(function(i){return document.getElementById(i);}).filter(Boolean),tk=0;
   function upd(){tk=0;var y=innerHeight*.4,cur=null;
     secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s;});

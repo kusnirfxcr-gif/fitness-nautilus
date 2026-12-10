@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Správa aktualit – Fitness Nautilus</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/logo_yellow.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="sprava.css?v=1">
+</head>
+<body>
+<header class="top">
+<a href="index.html" class="logo"><img src="assets/logo_yellow.svg" alt="Fitness Nautilus" width="150" height="40"></a>
+<button class="btn ghost sm" id="odhlasit" type="button" hidden>Odhlásit</button>
+</header>
+
+<main>
+<!-- přihlášení -->
+<section class="card login" id="vLogin" hidden>
+<span class="kick">Správa webu</span>
+<h1>Aktuality</h1>
+<p class="muted">Zadej heslo a můžeš přidávat, upravovat a mazat aktuality na webu.</p>
+<form id="fLogin" autocomplete="on">
+<input type="text" name="username" value="nautilus-sprava" autocomplete="username" hidden>
+<label>Heslo<input type="password" id="lHeslo" autocomplete="current-password" required></label>
+<button class="btn" type="submit">Odemknout</button>
+<p class="msg" id="lMsg" role="status"></p>
+</form>
+</section>
+
+<!-- první nastavení -->
+<section class="card login" id="vSetup" hidden>
+<span class="kick">První spuštění</span>
+<h1>Nastavení správy</h1>
+<p class="muted">Tohle se dělá jen jednou. Web potřebuje klíč z GitHubu, aby mohl aktuality ukládat. Klíč se tady zamkne heslem a dál stačí jen heslo.</p>
+<ol class="steps">
+<li>Na GitHubu otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">vytvoření nového klíče (Fine-grained token)</a>.</li>
+<li>Jméno třeba „Aktuality Nautilus“, platnost nastav co nejdelší.</li>
+<li>U <b>Repository access</b> zvol <b>Only select repositories</b> a vyber jen <code>fitness-nautilus</code>.</li>
+<li>U <b>Permissions → Repository permissions</b> nastav <b>Contents</b> na <b>Read and write</b>. Nic dalšího nepřidávej.</li>
+<li>Klikni na <b>Generate token</b>, zkopíruj ho a vlož sem.</li>
+</ol>
+<form id="fSetup" autocomplete="off">
+<label>Klíč z GitHubu<input type="password" id="sToken" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required></label>
+<label>Nové heslo <small>(aspoň 12 znaků, nejlíp věta, třeba „HammerStrength na Bělidle 2011“)</small><input type="password" id="sHeslo" autocomplete="new-password" minlength="12" required></label>
+<label>Heslo znovu<input type="password" id="sHeslo2" autocomplete="new-password" minlength="12" required></label>
+<button class="btn" type="submit">Uložit a zamknout</button>
+<p class="msg" id="sMsg" role="status"></p>
+</form>
+</section>
+
+<!-- správa -->
+<section id="vApp" hidden>
+<nav class="tabs" role="tablist">
+<button type="button" role="tab" data-tab="tList" aria-selected="true">Aktuality</button>
+<button type="button" role="tab" data-tab="tLista" aria-selected="false">Lišta nahoře</button>
+<button type="button" role="tab" data-tab="tNast" aria-selected="false">Nastavení</button>
+</nav>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<div class="tab" id="tList">
+<div class="row-h"><h2>Aktuality na webu</h2><button class="btn" type="button" id="novy">+ Nová aktualita</button></div>
+<form class="card ed" id="fEd" hidden>
+<h3 id="edH">Nová aktualita</h3>
+<label>Nadpis<input type="text" id="eNadpis" maxlength="140" required></label>
+<label class="w-date">Datum<input type="date" id="eDatum" required></label>
+<label>Text <small>Prázdný řádek udělá nový odstavec. Odkazy (https://…) se samy proklikají.</small><textarea id="eText" rows="9"></textarea></label>
+<div class="fotos">
+<span class="lab">Fotky <small>První fotka je titulní. Pořadí měníš šipkami.</small></span>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Přidat fotky">
+<input type="file" id="eFoto" accept="image/*" multiple hidden>
+<b>Přidat fotky</b><span>klikni nebo sem přetáhni · na mobilu se otevře galerie</span>
+</div>
+<ul class="fl" id="fl"></ul>
+</div>
+<div class="acts"><button class="btn" type="submit" id="eUlozit">Zveřejnit</button><button class="btn ghost" type="button" id="eZrusit">Zrušit</button></div>
+<p class="msg" id="eMsg" role="status"></p>
+</form>
+<ul class="list" id="list"><li class="muted">Načítám…</li></ul>
+</div>
+
+<div class="tab" id="tLista" hidden>
+<form class="card" id="fLista">
+<h2>Lišta nahoře na webu</h2>
+<p class="muted">Žlutý pruh úplně nahoře na hlavní stránce. Hodí se na krátké oznámení, třeba otevírací dobu o svátcích.</p>
+<label class="chk"><input type="checkbox" id="bZobr"> Zobrazit lištu</label>
+<label>Začátek (žlutě)<input type="text" id="bNadpis" maxlength="40" placeholder="Novinka:"></label>
+<label>Text<input type="text" id="bText" maxlength="140"></label>
+<label>Kam vede kliknutí<select id="bOdkaz"></select></label>
+<details><summary>Anglická verze (nepovinné)</summary>
+<label>Začátek EN<input type="text" id="bNadpisEn" maxlength="40"></label>
+<label>Text EN<input type="text" id="bTextEn" maxlength="140"></label>
+</details>
+<div class="acts"><button class="btn" type="submit">Uložit lištu</button></div>
+<p class="msg" id="bMsg" role="status"></p>
+</form>
+</div>
+
+<div class="tab" id="tNast" hidden>
+<form class="card" id="fHeslo" autocomplete="off">
+<h2>Změnit heslo</h2>
+<label>Nové heslo <small>(aspoň 12 znaků)</small><input type="password" id="nHeslo" autocomplete="new-password" minlength="12" required></label>
+<label>Heslo znovu<input type="password" id="nHeslo2" autocomplete="new-password" minlength="12" required></label>
+<label>Nový klíč z GitHubu <small>(vyplň jen když starý vypršel nebo ho měníš)</small><input type="password" id="nToken" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+<div class="acts"><button class="btn" type="submit">Uložit</button></div>
+<p class="msg" id="nMsg" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<script src="sprava.js?v=1"></script>
+</body>
+</html>

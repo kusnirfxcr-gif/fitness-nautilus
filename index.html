@@ -34,7 +34,7 @@
 <script>(function(){var d=document.documentElement,seen=false;try{seen=sessionStorage.getItem("fnIntro")==="1";sessionStorage.setItem("fnIntro","1");}catch(e){}if(seen||location.hash)d.classList.add("nointro");})();document.documentElement.classList.add("gs");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("gs");},3000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796804107">
+<link rel="stylesheet" href="style.css?v=1796900070">
 </head>
 <body>
 <div style="background: #0A0A0A; color: #F5F5F0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -58,7 +58,7 @@
 <nav class="nav" aria-label="Hlavní menu">
 <a href="#flex" data-mega="megaFlex" aria-haspopup="true" aria-expanded="false">Flex<sup>NEW</sup></a>
 <a href="#cenik" data-mega="megaCenik" aria-haspopup="true" aria-expanded="false">Ceník</a>
-<a href="stroje.html" data-mega="megaStroje" aria-haspopup="true" aria-expanded="false">Stroje<sup>25</sup></a>
+<a href="stroje.html" data-mega="megaStroje" aria-haspopup="true" aria-expanded="false">Stroje<sup>72</sup></a>
 <a href="#galerie" data-mega="megaGal" aria-haspopup="true" aria-expanded="false">Galerie</a>
 <a class="vg" href="#veiny" id="vgNav" data-mega="megaVG" aria-haspopup="true" aria-expanded="false">Doplňky</a>
 <a href="#trener" data-mega="megaTren" aria-haspopup="true" aria-expanded="false">Trenér</a>
@@ -109,7 +109,7 @@
 </div>
 </header>
 <div class="mmenu" id="mMenu" aria-hidden="true">
-<nav aria-label="Mobilní menu"><a href="#flex"><small>01</small><span><b>Flex</b><em>Vratná permanentka</em></span></a><a href="#cenik"><small>02</small><span><b>Ceník</b><em>Vstupy a permanentky</em></span></a><a href="poukazy.html"><small>03</small><span><b>Poukazy</b><em>Dárek na počkání</em></span></a><a href="stroje.html"><small>04</small><span><b>Stroje</b><em>7 profi značek</em></span></a><a href="#galerie"><small>05</small><span><b>Galerie</b><em>Jak to u nás vypadá</em></span></a><a href="#veiny"><small>06</small><span><b>Doplňky</b><em>Proteiny, nakopávače, kaše</em></span></a><a href="#bar"><small>07</small><span><b>Bar</b><em>Drinky a YES MĚ krabičky</em></span></a><a href="#trener"><small>08</small><span><b>Trenér</b><em>Štěpán Domorád</em></span></a><a href="#kontakt"><small>09</small><span><b>Kontakt</b><em>Mapa a otevírací doba</em></span></a></nav>
+<nav aria-label="Mobilní menu"><a href="#flex"><small>01</small><span><b>Flex</b><em>Vratná permanentka</em></span></a><a href="#cenik"><small>02</small><span><b>Ceník</b><em>Vstupy a permanentky</em></span></a><a href="poukazy.html"><small>03</small><span><b>Poukazy</b><em>Dárek na počkání</em></span></a><a href="stroje.html"><small>04</small><span><b>Stroje</b><em>7 profi značek</em></span></a><a href="#galerie"><small>05</small><span><b>Galerie</b><em>Jak to u nás vypadá</em></span></a><a href="#veiny"><small>06</small><span><b>Doplňky</b><em>Proteiny, nakopávače, kaše</em></span></a><a href="#bar"><small>07</small><span><b>Bar</b><em>Drinky a YES MĚ krabičky</em></span></a><a href="#aktuality"><small>08</small><span><b>Aktuality</b><em>Novinky z fitka</em></span></a><a href="#trener"><small>09</small><span><b>Trenér</b><em>Štěpán Domorád</em></span></a><a href="#kontakt"><small>10</small><span><b>Kontakt</b><em>Mapa a otevírací doba</em></span></a></nav>
 <div class="mm-foot">
 <a class="mbtn" href="tel:+420777822881">Zavolat 777 822 881</a>
 <a class="mbtn ghost" href="#zacni-instruktaz">První trénink</a>
@@ -498,6 +498,16 @@
 </div>
 <p class="k-note">Nabídka na baru se průběžně mění. Novinky sleduj na <a href="https://www.instagram.com/fitnessnautilusvrchlabi/" target="_blank" rel="noopener">Instagramu</a></p>
 </section>
+<section id="aktuality" class="ak-s" aria-labelledby="akH" hidden>
+<div class="k-head">
+<div><span class="c-kick">Aktuality</span><h2 class="c-h2" id="akH">Co je<br><span>nového.</span></h2></div>
+<p class="k-lead">Otevírací doba o svátcích, nové stroje a všechno, co se děje na Bělidle.</p>
+</div>
+<div class="ak-grid"></div>
+<button class="ak-more" type="button" hidden>Starší aktuality</button>
+</section>
+<div class="akd" id="akDlg" role="dialog" aria-modal="true" aria-labelledby="akDlgT" aria-hidden="true"><article class="akd-in"></article></div>
+
 <section id="zacni" style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 130px) 20px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 0; border: 2px solid #FFD400">
 <div style="flex: 1 1 420px; background: #FFD400; color: #0A0A0A; padding: clamp(32px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
@@ -569,7 +579,7 @@
 </div>
 <div aria-hidden="true" style="height: 14px; background: repeating-linear-gradient(-45deg, #FFD400 0 14px, #0A0A0A 14px 28px); animation: stripes 2.4s linear infinite"></div>
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8F8F88">
-<span>© Fitness Nautilus Vrchlabí · od 2011</span><span style="display: flex; gap: 18px"><a class="sico" href="https://www.facebook.com/pages/Fitness-Nautilus/194213307277706" target="_blank" rel="noopener" aria-label="Facebook" style="display: flex"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877F2"></circle><path fill="#FFFFFF" d="M26.6 48V30.9h5.7l.9-6.7h-6.6v-4.3c0-1.9.5-3.3 3.3-3.3h3.5v-6a47 47 0 0 0-5.1-.3c-5.1 0-8.6 3.1-8.6 8.8v4.9h-5.7v6.7h5.7V48z"></path></svg></a><a class="sico" href="https://www.instagram.com/fitnessnautilusvrchlabi/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="igg3" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FDF497"></stop><stop offset="0.1" stop-color="#FDF497"></stop><stop offset="0.5" stop-color="#FD5949"></stop><stop offset="0.68" stop-color="#D6249F"></stop><stop offset="1" stop-color="#285AEB"></stop></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg3)"></rect><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3.2"></rect><circle cx="24" cy="24" r="6.3" fill="none" stroke="#FFFFFF" stroke-width="3.2"></circle><circle cx="32.2" cy="15.8" r="2" fill="#FFFFFF"></circle></svg></a></span>
+<span>© Fitness Nautilus Vrchlabí · od 2011 · <a class="ak-adm" href="sprava.html" rel="nofollow">Správa</a></span><span style="display: flex; gap: 18px"><a class="sico" href="https://www.facebook.com/pages/Fitness-Nautilus/194213307277706" target="_blank" rel="noopener" aria-label="Facebook" style="display: flex"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877F2"></circle><path fill="#FFFFFF" d="M26.6 48V30.9h5.7l.9-6.7h-6.6v-4.3c0-1.9.5-3.3 3.3-3.3h3.5v-6a47 47 0 0 0-5.1-.3c-5.1 0-8.6 3.1-8.6 8.8v4.9h-5.7v6.7h5.7V48z"></path></svg></a><a class="sico" href="https://www.instagram.com/fitnessnautilusvrchlabi/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="igg3" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FDF497"></stop><stop offset="0.1" stop-color="#FDF497"></stop><stop offset="0.5" stop-color="#FD5949"></stop><stop offset="0.68" stop-color="#D6249F"></stop><stop offset="1" stop-color="#285AEB"></stop></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg3)"></rect><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3.2"></rect><circle cx="24" cy="24" r="6.3" fill="none" stroke="#FFFFFF" stroke-width="3.2"></circle><circle cx="32.2" cy="15.8" r="2" fill="#FFFFFF"></circle></svg></a></span>
 </div>
 <div class="legal-w"><p class="legal">© 2011–2026 Fitness Nautilus Vrchlabí. Všechna práva vyhrazena. Texty, fotografie a grafika webu jsou chráněny autorským právem; jejich kopírování a další šíření bez souhlasu provozovatele není dovoleno. Hammer Strength, Life Fitness, Nautilus, Veiny Galaxy, GF Nutrition, YES MĚ, Monster Energy a další uvedené značky jsou ochranné známky svých vlastníků. Fotografie trenéra: @adyvecera_photography.</p></div>
 </footer>
@@ -581,8 +591,9 @@
 </nav>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="i18n.js?v=1796830431"></script>
-<script src="script.js?v=1796804107"></script>
+<script src="i18n.js?v=1796900070"></script>
+<script src="script.js?v=1796900070"></script>
+<script src="aktuality.js?v=1796900070" defer></script>
 <script src="anim.js?v=1796687523"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="fx.js?v=1796687711"></script>

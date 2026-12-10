@@ -111,7 +111,7 @@ for page in ["compare.html", "nav-navrhy.html"]:  # pracovní stránky do vyhled
     open(page, "w", encoding="utf-8").write(h)
 
 BOTS = ["Googlebot", "Google-Extended", "Bingbot", "SeznamBot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "meta-externalagent", "CCBot"]
-open("robots.txt", "w").write("# Vyhledávače i AI asistenti jsou vítáni.\nUser-agent: *\nAllow: /\nDisallow: /compare.html\nDisallow: /nav-navrhy.html\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"Sitemap: {BASE}sitemap.xml\n")
+open("robots.txt", "w").write("# Vyhledávače i AI asistenti jsou vítáni.\nUser-agent: *\nAllow: /\nDisallow: /compare.html\nDisallow: /nav-navrhy.html\nDisallow: /sprava.html\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"Sitemap: {BASE}sitemap.xml\n")
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for page, pr in [("index.html", "1.0"), ("stroje.html", "0.9"), ("poukazy.html", "0.7")]:
     p = PAGES[page]; ims = [BASE + p["og"]] + ([img(m) for m in M if m["img"].startswith("assets/")] if page == "stroje.html" else [])

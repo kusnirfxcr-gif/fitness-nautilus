@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /compare.html
 Disallow: /nav-navrhy.html
+Disallow: /sprava.html
 
 User-agent: Googlebot
 Allow: /
